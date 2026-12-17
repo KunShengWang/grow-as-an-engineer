@@ -1,7 +1,14 @@
-# 版本记录
+# Changelog
 
-## 0.1.0 · 2026-12-17 · Codex 本地候选
+## 0.1.1 — 2026-12-17
 
-- 8 个项目入口和 5 个新引入的 Matt 入口统一打包，保留模块设计原文，历史 define-problem 不随插件分发。
-- 规格、拆票与学习型开发沿用项目约定，显式限定写入，评审按任务起点比较。内部引用指向同包。
-- 导航区分手动发现与隐式触发，讲解与复盘分开。交付范围与实测限制见 README。
+- Use English for display names, descriptions, prompts, instructions, and references. Keep all 13 invocation names and policies.
+- Link the English README and the [Simplified Chinese edition](README.zh-CN.md).
+- Reuse existing engineering notes. New projects default to `engineering-notes.md`.
+- Read the current version from the plugin manifest in lifecycle tests and check the metadata Codex discovers.
+
+## 0.1.0 — 2026-12-17
+
+- Ship 13 skills in a standalone Codex plugin. Keep the original module design material and exclude the retired `define-problem` skill.
+- Respect project conventions for specs, dependencies, and publishing. Review the changes made during the task and leave them uncommitted.
+- Recommend skills by intent, explain decisions during implementation, and support retrospectives on request.
