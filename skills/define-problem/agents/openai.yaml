@@ -1,0 +1,7 @@
+interface:
+  display_name: "定义工程问题"
+  short_description: "由 AI 主导澄清业务需求，说明关键取舍的依据，明确范围与验收场景"
+  default_prompt: "请用 $define-problem 帮我澄清并分析这条需求，说明判断依据，明确要解决的问题和验收场景。"
+
+policy:
+  allow_implicit_invocation: false

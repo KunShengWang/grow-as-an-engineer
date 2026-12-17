@@ -1,0 +1,7 @@
+interface:
+  display_name: "初始化工程项目"
+  short_description: "为当前项目配置需求和任务存放位置、任务标签、领域术语与架构决策指引"
+  default_prompt: "请用 $setup-grow-as-an-engineer 检查当前项目，沿用已有约定并补齐工程工作流配置。"
+
+policy:
+  allow_implicit_invocation: false

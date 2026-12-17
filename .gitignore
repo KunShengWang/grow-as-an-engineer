@@ -1,0 +1,10 @@
+.scratch/
+dist/0.1.0-before-regenerate-*/
+**/__pycache__/
+*.pyc
+/开发这些Skills的心路历程.md
+/工程实践记录.md
+/evaluations/define-problem.md
+/evaluations/problem-and-reuse-v0.2.md
+/evaluations/v0.1.0/进度.md
+/research/README-before-plugin.md

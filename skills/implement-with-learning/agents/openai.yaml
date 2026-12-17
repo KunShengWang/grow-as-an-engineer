@@ -1,0 +1,7 @@
+interface:
+  display_name: "开发与工程讲解"
+  short_description: "从需求或任务实现、测试和评审，边开发边讲解关键判断，保留改动供你提交"
+  default_prompt: "请用 $implement-with-learning 实现这项任务，讲清关键工程判断，测试并评审，保留未提交的改动。"
+
+policy:
+  allow_implicit_invocation: false

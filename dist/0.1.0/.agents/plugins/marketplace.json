@@ -1,0 +1,20 @@
+{
+  "name": "grow-local",
+  "interface": {
+    "displayName": "Grow Local"
+  },
+  "plugins": [
+    {
+      "name": "grow-as-an-engineer",
+      "source": {
+        "source": "local",
+        "path": "./grow-as-an-engineer"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
