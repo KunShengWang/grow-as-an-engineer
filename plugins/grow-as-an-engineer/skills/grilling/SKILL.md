@@ -3,8 +3,7 @@ name: grilling
 description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
 ---
 
-本次任务首次使用本包时，读取当前安装目录的 [answer-clearly](../answer-clearly/SKILL.md) 并沿用其表达规则。已加载就直接沿用，不递归或重复启动。缺失则说明限制并直接完成原任务，保留用户指定格式。
-
+On first use in a task, read [answer-clearly](../answer-clearly/SKILL.md) from this installation. Apply it throughout the task. Don't reload it or invoke it recursively. If it's missing, mention the limitation and continue in the user's requested format.
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 

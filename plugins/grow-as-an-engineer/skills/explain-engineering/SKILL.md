@@ -1,33 +1,34 @@
 ---
 name: explain-engineering
-description: "在实际开发、调试、测试或代码评审中，及时解释值得学习的工程判断，并将关键证据写入工程实践记录.md。适合随开发任务调用，或单独说明指定改动。"
+description: "Explain consequential decisions during implementation, debugging, testing, or review. Keep evidence in the project’s engineering notes, or explain an existing change on request."
 ---
 
-本次任务首次使用本包时，读取当前安装目录的 [answer-clearly](../answer-clearly/SKILL.md) 并沿用其表达规则。已加载就直接沿用，不递归或重复启动。缺失则说明限制并直接完成原任务，保留用户指定格式。
+On first use in a task, read [answer-clearly](../answer-clearly/SKILL.md) from this installation. Apply it throughout the task. Don't reload it or invoke it recursively. If it's missing, mention the limitation and continue in the user's requested format.
 
+# Explain engineering decisions as they happen
 
-# 从正在做的工作里教会一个判断
+Keep the current task, permissions, and deliverables intact. Continue implementing, testing, and reviewing. If the user only asks about existing work, explain it without editing files or starting development.
 
-沿用当前任务、授权和交付要求。讲解随开发进行，不替代实现、验证或评审。仅要求解释现有材料时，按请求说明，不擅自开发或写文件。
+## Decide what's worth explaining
 
-## 挑值得停下来看的地方
+Would knowing this change where the reader starts, how they choose, or what they verify next time? Consider what they already know. Favor easy mistakes, trade-offs that affect the outcome, and decisions they can reuse elsewhere. A design that worked on the first try can still qualify.
 
-问自己「知道这件事，会改变读者下次从哪里入手、怎样选择或怎样验证吗？」结合读者已经知道什么，优先讲容易误判、取舍会影响结果、或能在别处复用的判断。顺利完成的设计也可能值得讲。
+Watching a test turn green is routine. Finding out why every test passed while the user still saw an error is worth explaining. Skip routine actions, repeated symptoms, and incidental mistakes. If nothing qualifies, finish normally. Don't create empty notes.
 
-例如，测试从红变绿是常规过程。若测试全绿而用户仍看到错误，找到测试漏掉的那一层就值得讲。普通操作、重复现象和无关小错略过。没有合适内容时正常交付，不凑讲解或空文档。
+## Explain when the evidence arrives
 
-## 在证据出现时简短讲解
+At the next natural progress update, explain the choice, diagnostic turning point, or review finding. Then keep working. Pause only for decisions the user already needs to make. Don't add a quiz.
 
-遇到关键选择、诊断转折或评审发现，在下一次自然的进度更新中直接讲清，随后继续工作。把原任务的进度与讲解合并，不等用户答题。只有本来就需要用户决定的事项才暂停。
+Start with a concrete behavior or constraint. Show how it affects the next action. For design, compare a simpler option and its cost. For debugging, identify what the evidence ruled out. For tests, say what they catch and what they leave open. Pick whichever helps. Correct earlier explanations when the evidence changes and report only what's new.
 
-从具体行为或约束切入，让读者看见它怎样影响下一步。设计时可以对照更简单的做法和代价。排障时指出哪条证据排除了什么，测试时说明它能发现什么、还证明不了什么。按实际情况选择，不用逐项回答。新证据推翻旧说法时及时纠正，后续只补变化。
+## Leave a record for later
 
-## 给下次复盘留下依据
+Update one file as soon as a decision is worth keeping. Use the user's path first. Otherwise reuse the project's existing engineering notes, including a Chinese-language file from v0.1.0. If none exist, use `engineering-notes.md` in the project root or, outside a repository, the working directory.
 
-有值得保留的判断就及时更新一份 `工程实践记录.md`，不要等到整轮开发结束才回忆。优先用用户指定位置或当前项目已有的同名记录，否则放在当前项目根目录，非仓库任务放工作目录。只读或禁止落盘时在对话中保留要点，明确未写入。写入失败时说明原因，在对话中交接同一事件的证据和待验证项，不另找未授权路径。
+If writes are off limits, keep the key points in chat and say nothing was written. If a write fails, explain why and hand over the evidence and remaining checks in chat. Don't switch to an unauthorized location.
 
-先读已有内容，按任务和具体问题定位条目。同一事件随进展更新，保留改变方向的证据、原有笔记和其他任务。多人协作时由主执行者合并各方证据，写入前核对最新内容，避免覆盖并发修改。
+Read before editing. Find the entry by task and issue. Update the same event as it unfolds, preserving prior notes, the evidence that changed direction, and unrelated work. In a shared effort, the lead agent merges evidence and rereads the latest file before writing.
 
-让没看过对话的人能从背景看懂当时的判断、实际做法及后果。就近给出可核对的相对源码位置、测试名或脱敏观察，点出下次遇到什么信号可以借用、条件改变时哪里会失效。只记真实经历，区分假设、已验证事实和事后建议。不要杜撰被否决的方案、故障或个人贡献，不粘贴敏感信息和整段日志。
+Give someone who missed the conversation enough context to understand the choice, action, and outcome. Cite a relative source location, test name, or sanitized observation nearby. Identify the signal to watch for next time and when the lesson stops applying. Separate hypotheses, verified facts, and hindsight. Never invent discarded options, failures, or personal contributions. Omit secrets and raw logs.
 
-收尾核对记录与最终代码、测试、评审是否一致。保留未解决的问题和验证缺口。写过文件就给出路径，便于用户按需交给 build-understanding 复盘。无需自动复述整篇。
+Check the notes against the final code, tests, and review. Keep open issues and gaps visible. Share the path if you wrote a file so the user can request a `build-understanding` retrospective. Skip the full recap.

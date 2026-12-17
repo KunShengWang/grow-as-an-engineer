@@ -1,10 +1,9 @@
 ---
 name: to-tickets
-description: "按用户要求将规格拆成可独立演示的任务和直接依赖，审阅认可后按授权逐项保存。"
+description: "Split a spec into independently demonstrable tickets with direct dependencies. Get feedback before saving or publishing."
 ---
 
-本次任务首次使用本包时，读取当前安装目录的 [answer-clearly](../answer-clearly/SKILL.md) 并沿用其表达规则。已加载就直接沿用，不递归或重复启动。缺失则说明限制并直接完成原任务，保留用户指定格式。
-
+On first use in a task, read [answer-clearly](../answer-clearly/SKILL.md) from this installation. Apply it throughout the task. Don't reload it or invoke it recursively. If it's missing, mention the limitation and continue in the user's requested format.
 
 # To Tickets
 

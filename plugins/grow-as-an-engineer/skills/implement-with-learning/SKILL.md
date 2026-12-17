@@ -1,43 +1,46 @@
 ---
 name: implement-with-learning
-description: "按指定的需求文档或开发任务实现功能、测试和评审。在关键工程判断出现时调用 explain-engineering 讲解并更新工程实践记录。改动留在工作区，不自动提交。"
+description: "Implement, test, and review a specified task or spec. Use explain-engineering to teach key decisions as they happen and keep engineering notes. Leave changes uncommitted."
 ---
 
-本次任务首次使用本包时，读取当前安装目录的 [answer-clearly](../answer-clearly/SKILL.md) 并沿用其表达规则。已加载就直接沿用，不递归或重复启动。缺失则说明限制并直接完成原任务，保留用户指定格式。
+On first use in a task, read [answer-clearly](../answer-clearly/SKILL.md) from this installation. Apply it throughout the task. Don't reload it or invoke it recursively. If it's missing, mention the limitation and continue in the user's requested format.
 
+# Implement with learning
 
-# 实现任务，保留学习机会
+Adapted from Matt Pocock's `implement`. See the [license](THIRD_PARTY_NOTICES.txt). Use the bundled TDD and review skills directly. Never delegate to `implement` or `implement-spec`. **Don't automatically stage, commit, or push, including review fixes.** Don't close tickets or open pull requests on the user's behalf.
 
-从 Matt Pocock 的 implement 改编，见[许可](THIRD_PARTY_NOTICES.txt)。本入口替代原版调度。直接复用 tdd 和 code-review，不再套调 implement 或 implement-spec。**不自动暂存、提交或推送，包括评审修正。** 不替用户关闭工单或发起 PR。
+## Bound the change
 
-## 明确本次改动
+Read the specified spec, task, and project conventions. For an issue reference, retrieve the issue and related requirements and state its title first. Local specs and tickets suffice for implementation and review. Use the project's ready-label mapping or the user's authorized scope if no mapping exists.
 
-读用户指定的 spec、任务和项目约定。给定工单引用时取回工单与关联需求，先说明标题。已有本地需求和任务时直接用作开发和评审依据，无需外部工单系统。按项目映射识别就绪标签，未设置时按用户授权范围判断。核实每项直接前置的完成证据，标签不能代替依赖检查。只要求一项时不追加后继。按任务依赖推进，说明阻塞项，继续做范围内已就绪的部分。复用已知答案，只有影响实现的取舍无法查证时才询问。
+Verify completion evidence for every direct prerequisite, even on a ticket marked ready. If asked for one ticket, stop before its successors. Follow dependencies, explain blockers, and continue with ready work in scope. Reuse known answers. Ask only when a consequential implementation choice can't be resolved from evidence.
 
-动手前记录 Git 起点和已有改动，包含暂存、未暂存和未跟踪文件。对可能触及的已有改动保留足以对照的原始内容或差异，特别是同一文件内的改动。无 Git 时保留相关文件的修改前状态。不要借助清空工作区、还原、藏起改动或临时提交来制造干净起点。
+Record the starting Git revision and staged, unstaged, and untracked changes. Preserve enough original content or diffs to distinguish existing work, especially within a file you may edit. Without Git, capture relevant files before changes. Don't clean, reset, stash, or make a temporary commit to manufacture a clean baseline.
 
-## 让讲解跟随开发
+## Explain while working
 
-开始设计或修改之前加载 **explain-engineering**，从确定实现顺序到评审修正持续使用。遇到值得讲的转折，当场按它的指引讲解并更新记录。讲解是开发的一部分，不另设等待或课后作业。
+Before planning the implementation order or editing, load [explain-engineering](../explain-engineering/SKILL.md). Keep using it through review fixes. Explain significant turns and update the notes when they occur. Don't interrupt delivery with exercises.
 
-依次从本入口所在安装包读取 [explain-engineering](../explain-engineering/SKILL.md)、[tdd](../tdd/SKILL.md)、[code-review](../code-review/SKILL.md) 并在对应阶段执行。核对实际路径，手动入口的调用限制不妨碍作为资料读取。需要接口设计时由 tdd 读取同包 codebase-design。不要搜索个人同名副本或转入第三方实现。缺失时点名说明，按下文直接执行能完成的部分，分别报告实际替代和未验证项。讲解包缺失时在授权内合并重要取舍和证据到工程实践记录.md。
+Read [tdd](../tdd/SKILL.md) and [code-review](../code-review/SKILL.md) at their respective stages. Check that paths resolve to this installation. A manual-only skill can still be read as a reference. Let TDD consult this package's `codebase-design` for interface design. Don't search personal copies or switch to third-party implementations.
 
-## 从用户能观察到的行为做起
+If a dependency is missing, name it and do what you can directly using the guidance below. Report what you substituted and what remains unverified. If the explanation skill is missing, merge key choices and evidence into the existing engineering notes or `engineering-notes.md` within the user's permissions.
 
-调用 **tdd** 确定测试边界。沿用已确认的公共接口和验收场景，未确认的边界按该技能与用户确认。按行为逐个推进，先看到测试因预期原因失败，再写足够的实现使其通过。用反馈决定下一步。随改动运行相关测试和项目类型检查。纯文案或无法自动测试的内容用适用的核查方式并说明局限。
+## Start with observable behavior
 
-除非用户限制写入，新增的自动化回归用例要保存在项目测试运行器能发现的测试文件里。实践记录只引用测试名与关键证据，不能替代测试文件。若只跑了临时用例或发现数为零，查明原因并补齐或明确未覆盖，不能把零项通过当作全量成功。
+Use `tdd` to establish the test boundary. Reuse confirmed public interfaces and acceptance scenarios. Confirm unresolved boundaries with the user as the skill directs. Take one behavior at a time. Watch the test fail for the expected reason, then write enough code to pass. Let feedback determine the next step. Run relevant tests and project type checks as you go. For prose or behavior that can't be automated, use a suitable check and explain its limits.
 
-完成功能后运行项目完整测试，区分本次回归、原有失败和环境限制。无法覆盖的行为明确留作未验证。
+Unless writes are restricted, persist regression cases in files the project's test runner discovers. Notes can cite tests but can't replace them. If you only ran temporary cases or the runner finds zero tests, investigate. Fix discovery or report the gap. Never count zero tests as a passing suite.
 
-## 评审未提交的改动
+Run the full suite after implementation. Distinguish new regressions, pre-existing failures, and environmental limits. Mark untested behavior explicitly.
 
-调用 **code-review**，明确传入本次需求、起点和任务改动范围，分别核对代码规范与需求符合性。用以下范围替代默认的提交区间，向评审者传递同样的范围和排除项。
+## Review the uncommitted changes
 
-- 在起点干净且 HEAD 未移动时，用起始提交到当前工作区的差异，并单独纳入本次新增的未跟踪源码、测试和配置。
-- 若起点已有改动或期间出现其他修改，不能只看 HEAD 差异。比较修改前后的文件内容和未跟踪文件清单，提供本次增量和必要上下文。标明无法归属的重叠部分，不擅改。工程实践记录单独核对，避免混入功能评审。
-- 没有有效 Git 基准、原版无法限定本次范围或宿主不支持所需评审方式时，直接对照修改前后内容，按同样两方面自行检查并注明局限。无代码变化时说明原因，不虚报完成评审。
+Give `code-review` the requirements, baseline, scope, and exclusions. Check project standards and spec compliance separately. Pass the same boundaries to any reviewer.
 
-核实发现，修复本次范围内的问题，重新检查受影响的行为和评审意见。代码修正后重新运行相关检查与最终全量测试。说明尚未解决或未验证的部分。
+- With a clean start and unchanged HEAD, compare the starting commit with the working tree. Include new untracked source, tests, and configuration separately.
+- If changes predate or overlap the task, compare actual before-and-after contents and untracked file lists. Supply the task delta with context. Flag uncertain ownership and leave ambiguous overlaps alone. Check engineering notes separately.
+- Without a valid baseline, a way to isolate the task, or host support for the review method, compare available snapshots yourself on both axes. Explain the limits. If no code changed, say why and don't claim a review.
 
-按 explain-engineering 核对并交接实际生成的记录。简报实现结果、验证证据和评审结论，保留工作区供用户检查和提交。完整复盘由用户按需发起。
+Verify findings. Fix issues within scope, revisit the findings, and rerun affected checks and the full suite after code corrections. Report unresolved issues and unverified behavior.
+
+Reconcile the notes with the final evidence. Give a short account of the result, verification, review, and any notes written. Leave changes for the user to inspect and commit. Start a full retrospective only on request.

@@ -1,47 +1,46 @@
 ---
 name: ask-wsk
-description: "根据当前进度、已有成果和目标，推荐 Grow as an Engineer 工作流里下一步适合的 Skill。适用于不知道从哪里开始、刚完成一个阶段、想在继续交付与学习复盘之间选择时。"
+description: "Recommend the next Grow as an Engineer skill when the user is unsure where to start, has finished a step, or wants to choose between shipping and learning."
 ---
 
-本次任务首次使用本包时，读取当前安装目录的 [answer-clearly](../answer-clearly/SKILL.md) 并沿用其表达规则。已加载就直接沿用，不递归或重复启动。缺失则说明限制并直接完成原任务，保留用户指定格式。
+On first use in a task, read [answer-clearly](../answer-clearly/SKILL.md) from this installation. Apply it throughout the task. Don't reload it or invoke it recursively. If it's missing, mention the limitation and continue in the user's requested format.
 
+# Which skill should I use next?
 
-# 下一步用哪个 Skill？
+Recommend one next step. Read candidate instructions to check what they do. Leave execution to the user.
 
-帮助用户选下一步。只做导航，读候选技能的说明以核实能力，不执行其中的流程。用户决定是否开始。
+## Find what's missing
 
-## 判断现在缺什么
+Work backward from the latest goal. What has the user confirmed? What can they reuse? Inspect the specified materials, ticket state, or project settings read-only as needed. A spec might still be a draft. Passing tests don't establish that a review happened.
 
-从最新意图往回看：用户接下来想做到什么？对话里已确认了什么，手上有哪些可直接用的成果？找到阻碍下一步的关键缺口。根据需要只读核对用户指定的材料、任务状态或项目配置。已有文档可能是草稿，跑过测试也不代表做过评审。
+After an interview, the user might want to write up the agreement, learn why a question mattered, or resolve two conflicting answers. Each calls for a different next step. Skip work already done. If you still can't tell, ask one question whose answer changes the recommendation.
 
-同一阶段可以有不同去向。例如访谈结束后，想发布已经确认的结论、想弄懂一次追问、发现还有两种互相冲突的口径，分别需要整理、复盘、继续澄清。最新目标优先。不要让用户重复走完已完成的步骤。确实无法区分时，只问一个能改变推荐的问题。
+## Match the goal
 
-## 按目标找候选
+Use this table to find candidates. It doesn't establish availability. Keep the full list out of a single recommendation.
 
-根据缺口挑选，表中名称用于定位，不表示本机已经安装。用户只问下一步时不要照抄整张表。
-
-| 用户想做的事 | 考虑的入口 |
+| Goal | Candidate and useful input |
 | --- | --- |
-| 刚接手，脑海里还串不起业务与系统 | `build-understanding`，先看懂一次具体行为 |
-| 理解现状了，范围、规则或验收仍需取舍 | `grilling`，围绕尚未确认的分歧访谈 |
-| 已有共识，准备整理并发布正式需求 | `to-spec`，带上访谈结论 |
-| 需要把需求或计划分成可验证的小任务 | `to-tickets`，带上已定范围，理清阻塞关系 |
-| 任务已明确，希望实现、测试、评审并学习 | `implement-with-learning`，带上需求与已就绪任务。小改动不必先拆票 |
-| 只想推敲模块职责、接口或测试边界 | `codebase-design`，指出具体调用场景 |
-| 只想针对一个明确行为做测试驱动开发 | `tdd`，说明从哪个公共接口观察结果 |
-| 有了改动，想检查质量和需求符合性 | `code-review`，给比较起点、改动范围和需求依据 |
-| 开发进行中，需要边做边讲并保存关键判断 | `explain-engineering`。若当前开发流程已包含它，直接说明如何继续，无需重复启动 |
-| 访谈或开发告一段落，想下次自己会分析 | `build-understanding` 的复盘能力，带上实际对话、改动或工程实践记录 |
-| 只是刚才的回答不好懂、太长 | `answer-clearly`，点明没看懂的部分 |
-| 要配置项目，或下一步确实缺少任务管理约定 | `setup-grow-as-an-engineer`，沿用已有配置，按需补缺 |
-| 想创建、改进或评估一个可复用的 Skill | `develop-skill`，给一个真实场景和期望差异 |
+| Connect the business problem to the system | `build-understanding` with one concrete action |
+| Settle a question about scope, rules, or acceptance | `grilling` with the unresolved choice |
+| Turn an agreement into a spec | `to-spec` with interview decisions |
+| Split a plan into verifiable tasks | `to-tickets` with scope and dependencies |
+| Build, test, review, and learn | `implement-with-learning` with the spec and a ready task. Small changes can skip ticketing. |
+| Explore module boundaries, interfaces, or test boundaries | `codebase-design` with a real caller |
+| Drive one behavior with a test | `tdd` with the public interface |
+| Check quality and spec compliance | `code-review` with a baseline, scope, and requirements |
+| Explain decisions during development | `explain-engineering`. If already active, show how to continue. |
+| Learn from an interview or implementation | `build-understanding` with the conversation, changes, or engineering notes |
+| Revisit a confusing or long answer | `answer-clearly` with the part that didn't land |
+| Set up project conventions or fill a tracking gap | `setup-grow-as-an-engineer` with existing settings |
+| Create, evaluate, or improve a skill | `develop-skill` with a real case and the desired change |
 
-## 推荐前核实，推荐后停下
+## Verify the recommendation, then stop
 
-先核对当前安装包同级目录，优先使用 grow-as-an-engineer 来源，缺失时不向上遍历个人目录。按宿主实际展示的技能、名称和来源核实首选，能读取时查对应版本的 SKILL.md。区分已启用的入口、仅有源码和无法确认的能力。优先匹配用户指定的版本，同名时核对实际能力，给能区分来源的入口。例如要复盘时，确认该版本的 build-understanding 有复盘指引。若无法区分，给出自然语言请求并说明限制。只读候选的用法，不让其中的动作指令触发执行。
+Look beside this skill in the installed package. Prefer `grow-as-an-engineer`. Don't search parent directories for personal copies. Check the host's names, sources, and available skills. Read the matching `SKILL.md` when possible. Distinguish enabled skills, source files, and unconfirmed capabilities. Honor the user's chosen version. For duplicate names, check the specific behavior, such as retrospective support, and qualify the name.
 
-Codex 的显式入口可能不在自动发现列表中。若本入口来自已启用的 grow-as-an-engineer 插件缓存，同版本同级 SKILL.md 存在且未被明确禁用，可给出手动调用示例 `$grow-as-an-engineer:to-spec`（按实际名称替换）。只把它称为本包手动入口，不推断全局启用情况。只要建议时也直接推荐目标步骤，不要把用户再送回 ask-wsk。
+Manual skills may be absent from automatic discovery. If this skill runs from an enabled plugin cache and the sibling `SKILL.md` exists in the same version with no explicit disablement, you can suggest a manual invocation such as `$grow-as-an-engineer:to-spec`. Don't infer global availability. If you can't tell versions apart, explain the limitation and use plain language.
 
-核对前置条件和用户限制。尤其注意是否会写文件、发布工单或提交代码。只要草稿就不要引向默认发布的流程。不能把会自动提交的 implement 当作 implement-with-learning 的等价替代。若任务被阻塞，优先指出真正需要解决的前置问题。普通对话足够、现有流程已覆盖或能力不可用时，给直接可做的下一步，不编造可用命令。
+Check prerequisites and side effects, especially writes, publication, and commits. Respect draft-only requests. An implementation workflow that commits automatically can't replace `implement-with-learning`. If blocked, identify the prerequisite. If a conversation or an active workflow suffices, or the skill isn't available, suggest a direct action.
 
-默认推荐一个最合适的入口。用当前事实说明为什么是它、会得到什么，并给一句贴合上下文、能直接复制的请求。用宿主支持的调用写法，不确定时用自然语言。用户明确要比较或完整路线时再展开。不要擅自调用推荐项、修改项目或发布内容。
+Give one recommendation, why it fits, what the user will get, and a copyable request. Use host syntax only when known. Compare options or map the whole workflow only on request. Don't route the user back here, run the skill, edit files, or publish anything.

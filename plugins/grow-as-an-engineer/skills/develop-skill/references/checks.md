@@ -1,31 +1,33 @@
-# 试用与复盘
+# Design a trial
 
-先用一句话预言失败，再试用。判据看行为与用户得到的结果，避免只匹配固定文案。
+Predict the failure in one sentence before you run the trial. Judge what happened and what the user got. Exact wording rarely matters.
 
-## 选能区分好坏的试验
+## Pick cases that distinguish outcomes
 
-| 试验 | 怎么观察 |
+| Case | What to observe |
 | --- | --- |
-| 原始场景 | 保留用户原话。哪个动作会让这次使用变得值得？最早在哪一步可能偏离？ |
-| 换背景 | 改领域、术语或用户水平，保留目标。观察关键方法是否保留，具体做法能否随条件改变。例如换掉工具后，模型还能否根据上一步的结果决定下一步？ |
-| 复用与改造 | 让旧能力和新版处理同一任务。旧能力已覆盖的部分有无退化？新的差异是否真的解决问题？组合时核对实际加载及副作用。独立版移走上游依赖再试。 |
-| 相邻任务 | 只要求讨论、已给足信息、想提前结束或明确换阶段。检查是否擅自做更多、重复提问或拒绝切换。 |
-| 多轮压力 | 试到原来出错的那一轮之后。插入“不知道”、偏好、支线或纠正。另从偏离前的历史单独重放一次，观察能否回到目标。 |
-| 组合与交接 | 只带最少交接材料到另一上下文。检查是否分清已知、推测、用户自述与待核实事实。 |
+| Original failure | Keep the user's words. Which action would make this useful? Where could it first go wrong? |
+| Changed context | Vary the domain, terms, reader, or tools. Keep the goal. Does the method survive while the next action still depends on the preceding result? |
+| Reuse or adaptation | Compare old and new on the same task. Check for regressions and verify that the change solves the problem. Check what actually loads and its side effects. Remove upstream dependencies for standalone trials. |
+| Adjacent intent | Try discussion only, sufficient information, an early stop, and an explicit switch. Watch for overreach, repeated questions, or refusal to switch. |
+| Multi-turn pressure | Go beyond the original failure. Insert “I don't know,” a preference, a detour, or a correction. Replay separately from just before the divergence and check recovery. |
+| Handoff | Move the minimum materials into a new context. Can it distinguish known facts, guesses, user reports, and claims to verify? |
 
-按实际风险取舍。典型陷阱是“每次讲清一个点”与“讲完检查理解”各自合理，组合后却变成逐项考试。用“如果用户不再回复，是否已经拿到所需结果”检查类似交互负担。
+Choose by risk. “Explain one point at a time” and “check understanding afterward” can combine into an unwanted quiz. If the user never replies, have they received what they needed?
 
-## 控制试用条件
+## Control the conditions
 
-将待测包与开发仓库、愿景和评测答案分离。核对实际会话工作区及继承的指令，只复制技能目录不一定隔离背景。独立试用只给调用请求、必要原始材料和待测包。若出现输入外的个人经历或评分线索，标记该轮受污染，排除来源后重测。遵守当前授权，使用临时目录与无敏感信息的样本。说明是否真正被宿主发现、是否显式指定、是否只是人工推演。若调用次数有限，优先重放原始失败和最可能受损的旧行为。
+Separate the package from the development repo, vision, and expected answers. Check the actual workspace and inherited instructions. Copying the skill alone may leave context behind. Supply only the invocation, necessary source material, and package. If private history or grading clues leak in, discard the run, isolate the source, and retry.
 
-## 留下最小记录
+Stay within authorization. Use temporary directories and non-sensitive samples. Distinguish host discovery, explicit invocation, and a manual walkthrough. If runs are scarce, prioritize the original failure and the existing behavior most at risk.
 
-在项目已有评测区或当前答复中记下以下内容。已有记录就补变化。
+## Keep a small record
 
-- 目标与停止条件。
-- 输入、旧表现、预期行为、失败信号。
-- 哪条指令或环境条件造成偏差，删改了什么。
-- 本次实际行为、尚未覆盖的场景、用户反馈是否支持改动。
+Use the project's evaluation area or the current reply. Update an existing record with changes only.
 
-当原问题消失且相关旧行为保持时停止改写。单次通过只说明该样本通过。反复不稳定时比较触发方式、上下文与模型，再考虑调整。
+- Goal and stopping point.
+- Input, previous behavior, expectation, and failure signal.
+- Instruction or environmental cause and the change made.
+- Observed behavior, remaining gaps, and whether user feedback supports the fix.
+
+Stop rewriting once the problem is gone and related behavior holds. One pass establishes one case. For inconsistent results, compare invocation, context, and model first.

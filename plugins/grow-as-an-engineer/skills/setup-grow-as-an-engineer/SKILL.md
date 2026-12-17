@@ -1,37 +1,38 @@
 ---
 name: setup-grow-as-an-engineer
-description: "为当前项目初始化或更新 grow-as-an-engineer 的工程约定。配置本地 Markdown 或外部工单平台、任务状态、领域术语和架构决策文档。"
+description: "Set up or update project conventions for local Markdown or an issue tracker, task status, domain language, and architecture decisions."
 ---
 
-本次任务首次使用本包时，读取当前安装目录的 [answer-clearly](../answer-clearly/SKILL.md) 并沿用其表达规则。已加载就直接沿用，不递归或重复启动。缺失则说明限制并直接完成原任务，保留用户指定格式。
+On first use in a task, read [answer-clearly](../answer-clearly/SKILL.md) from this installation. Apply it throughout the task. Don't reload it or invoke it recursively. If it's missing, mention the limitation and continue in the user's requested format.
 
+# Set up project conventions
 
-# 初始化项目的工程约定
+Run on explicit request. Help the next session find specs and tickets, interpret dependencies and status, and use project terminology. Stay within the named project. Don't install plugins or implement tickets.
 
-由用户主动运行。让下一次会话能找到需求和任务、读懂依赖和状态、沿用项目术语。只在指定项目内配置，不安装插件、不代办开发任务。
+## Inspect the project first
 
-## 先看项目实际怎么做
+Find the project root. Check project instructions, `docs/agents/`, existing specs or tickets, `.scratch/`, and Git remotes. Look for `GLOSSARY.md`, `GLOSSARY-MAP.md`, legacy glossaries, and relevant `docs/adr/` entries. Read only what you need. Never echo credentials or URLs containing them.
 
-定位项目根目录，检查项目指令、`docs/agents/`、已有需求或工单、`.scratch/` 和 Git 远端。留意 `GLOSSARY.md`、`GLOSSARY-MAP.md`、旧术语表及相关的 `docs/adr/`。只读取需要的材料，不回显令牌或带凭据的地址。
+Preserve confirmed conventions, including settings from Matt's original setup. A remote suggests a possible tracker. It doesn't establish the team's choice. When unclear, summarize what you found, recommend one option, and ask only what changes the configuration. Local Markdown often suits personal projects or projects without a remote. Reuse choices already made.
 
-沿用已确认的规则，包括原版 Matt 初始化生成的配置。仓库托管位置只能提示可能的工单平台。若选择不清楚，简要说明发现并推荐适合当前项目的一项，只问会改变配置的问题。没有远端或个人项目可优先建议本地 Markdown。用户已经选定时直接沿用。
+## Configure only what's needed
 
-## 选择最少的项目配置
+Read the templates that apply. Write specific, standalone project guidance that works without this plugin.
 
-按实际选择只读需要的模板。将项目的具体约定写进目标文件，确保它脱离技能包也能独立阅读。
+- **Specs and tickets.** Write `docs/agents/issue-tracker.md` using [local Markdown](references/issue-tracker-local.md), [GitHub](references/issue-tracker-github.md), or [GitLab](references/issue-tracker-gitlab.md). For other trackers, document the existing target, reads, publication, parent links, and blocking dependencies. Check remote ownership read-only when possible. Distinguish forks from upstream. Flag unverified connections.
+- **Status.** Update `docs/agents/triage-labels.md` using the [status mapping](references/triage-labels.md). Preserve aliases. Even without triage, `to-spec` and `to-tickets` need to resolve `ready-for-agent`. Include just that role unless others are needed.
+- **Domain.** Update `docs/agents/domain.md` from the [domain guide](references/domain.md). Link existing locations. Document multiple entry points only for distinct business contexts. Don't create empty glossaries, rename legacy files, or make architecture decisions for the team.
 
-- **需求和任务**。用[本地 Markdown](references/issue-tracker-local.md)、[GitHub](references/issue-tracker-github.md)或[GitLab](references/issue-tracker-gitlab.md)生成 `docs/agents/issue-tracker.md`。其他平台沿用用户流程，写清目标、读取和发布、父子关系及阻塞依赖。远端可用时只读核对项目归属，区分 fork 和上游。若无法验证，标明待核实处，不把配置成功说成连接成功。
-- **任务状态**。按[状态映射](references/triage-labels.md)更新 `docs/agents/triage-labels.md`。保留已有别名。即使未用 triage，to-spec 和 to-tickets 也要能解析 `ready-for-agent`。没有其他角色需求时只写这一项。
-- **领域文档**。按[领域指引](references/domain.md)更新 `docs/agents/domain.md`。优先引用已有位置，只在确有多个业务上下文时描述各自的入口。不要预建空术语表、重命名旧文件或替团队作架构决定。
+## Make the conventions discoverable
 
-## 让下次会话找到这些约定
+Start with the project instructions the host reads. Prefer `AGENTS.md` for Codex. Follow shared entry points and redirects. If only another host's file exists, establish how this host will find it without duplicating rules. Preview any proposed new entry point.
 
-以当前宿主实际读取的项目说明为入口。Codex 优先 `AGENTS.md`。若项目已有共享入口或转引，沿用它。只有另一宿主的文件时，先明确如何让当前宿主读到配置，避免双份规则。没有入口时在预览里列出拟新建的文件。
+Under `## Agent skills` or an equivalent heading, merge one summary line and relative path per topic. Include the chosen tracker, actual ready label, and document locations. Update custom paths in place and keep the entry point in sync. Preserve other tools' configuration.
 
-在 `## Agent skills` 下合并一行一个主题的摘要和相对路径，沿用已有同义章节。写明当前选择、实际的就绪标签和文档位置。已有自定义配置路径时更新原处并同步入口。无需为使用本插件而清除其他工具的配置。
+Preview the changes briefly. Stop for inspection-only requests. If the user explicitly requested writes with the specified choices, proceed. Otherwise confirm outstanding decisions. Reread before writing and preserve unrelated content and customizations. Leave equivalent wording and formatting alone. A repeat run with no semantic changes writes nothing.
 
-先给出简短变更预览。只要求检查时到此为止。用户已明确要求按指定选择写入时直接执行，其余情况先确认尚未决定的变更。写前重读，保留无关内容和已有定制。已有约定语义一致就不改措辞或格式，重复执行没有差异就不写。切换平台只改变后续约定，不迁移历史数据。初始化本身不修改 Git 远端、不提交、不创建或发布外部工单、标签或评论。
+Switching trackers changes future conventions only. Don't migrate history, change remotes, commit, or create or publish external issues, labels, or comments.
 
-最后从入口逐一核对引用。能否找到一份需求、它的任务和阻塞关系、就绪状态及相关领域文档？以现有示例或路径推演，不创建测试工单。报告实际写入位置和未核实项后结束。
+Trace each link from the entry point. Can the next session find a spec, its tickets, blockers, ready state, and domain documents? Use existing examples or trace paths without creating test tickets. Report written paths and unresolved checks, then stop.
 
-改编自 Matt Pocock 的 setup-matt-pocock-skills，见[上游许可](THIRD_PARTY_NOTICES.txt)。
+Adapted from Matt Pocock's `setup-matt-pocock-skills`. See the [upstream license](THIRD_PARTY_NOTICES.txt).

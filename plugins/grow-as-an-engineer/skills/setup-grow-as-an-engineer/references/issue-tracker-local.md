@@ -1,8 +1,8 @@
-# 需求与任务 · 本地 Markdown
+# Local Markdown
 
-本项目把需求与任务保存在项目目录内。发布指写入本地文件，不同步外部平台。
+Publishing writes files inside this project. Nothing syncs to an external tracker.
 
-- 每项功能使用稳定的目录 `.scratch/<feature-slug>/`。需求文档为 `.scratch/<feature-slug>/spec.md`。
-- 每个任务单独保存为 `.scratch/<feature-slug>/issues/<NN>-<slug>.md`。从 01 起按前置任务优先编号，后续新增任务沿用未占用编号，保留已有引用。
-- 任务包含预期行为、可独立验证的验收条件、`Blocked by`，项目启用状态且用户允许时再加 `Status`。依赖写同一功能下的编号与标题，无依赖写 None。就绪状态取自 `triage-labels.md` 的 `ready-for-agent` 映射。未设状态时按用户指定范围和前置完成证据选择。标为就绪的任务仍需核实所有前置任务已完成。
-- 读取时按任务路径或功能名和编号定位，并读同目录组的 spec.md。编号在多个功能下重复时先澄清。更新保留已有讨论和验收记录。
+- Give each feature a stable directory, `.scratch/<feature-slug>/`, with its spec at `.scratch/<feature-slug>/spec.md`.
+- Save one ticket per `.scratch/<feature-slug>/issues/<NN>-<slug>.md`. Start at 01 with prerequisites first. Assign unused numbers later and preserve existing references.
+- Include expected behavior, independently verifiable acceptance criteria, and `Blocked by`. Use numbers and titles within the same feature, or `None`. Include `Status` only if the project uses it and the user permits it. Resolve `ready-for-agent` through `triage-labels.md`. Without statuses, use the requested scope and prerequisite evidence. Always verify blockers are complete.
+- Find tickets by path or feature and number. Read the matching spec. Clarify ambiguous numbers across features. Preserve discussion and acceptance records on updates.

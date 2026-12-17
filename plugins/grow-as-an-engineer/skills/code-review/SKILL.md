@@ -1,10 +1,9 @@
 ---
 name: code-review
-description: "评审未提交任务增量或指定基准以来的改动，分别核对项目规范与需求符合性，保留全部发现和证据。"
+description: "Review uncommitted task changes or a Git range against project standards and the spec. Report findings with evidence."
 ---
 
-本次任务首次使用本包时，读取当前安装目录的 [answer-clearly](../answer-clearly/SKILL.md) 并沿用其表达规则。已加载就直接沿用，不递归或重复启动。缺失则说明限制并直接完成原任务，保留用户指定格式。
-
+On first use in a task, read [answer-clearly](../answer-clearly/SKILL.md) from this installation. Apply it throughout the task. Don't reload it or invoke it recursively. If it's missing, mention the limitation and continue in the user's requested format.
 
 Read only. Never fix, stage, commit, publish or change tickets as part of review.
 

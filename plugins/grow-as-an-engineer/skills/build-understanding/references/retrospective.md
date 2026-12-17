@@ -1,21 +1,21 @@
-# 从工作过程提炼方法
+# Learn from a decision
 
-让读者看懂一次工作如何推进，下次遇到相似线索时知道从哪里入手。用户只问某个转折，就聚焦那里。
+Help the reader see how the work progressed and where to start next time. If they ask about one turning point, stay there.
 
-## 从全局找出改变方向的判断
+## Find what changed the direction
 
-对照最初的目标与最后达成的结果，找出哪些不确定性被消除、哪些分歧仍然存在。把围绕同一判断的多轮对话合在一起，按依赖关系讲清整体思路。删掉不影响理解的往返，保留改变方向的纠正。
+Compare the original goal with the outcome. Which uncertainties disappeared? Which disagreements remain? Group turns about the same decision and explain the dependencies between decisions. Keep corrections that changed the direction. Cut incidental back-and-forth.
 
-复盘需求访谈时，从实际分歧中提炼分析角度。说明为什么这里要考虑这个角度，一项回答如何让后续问题变得可问、需要改问或可以跳过。业务结论只需交代到足以理解判断的程度。复盘设计、排障或评审时，同样观察约束或证据怎样改变可选方案、假设或风险判断。
+For a requirements interview, derive the angles of inquiry from actual disagreements. Why did this angle matter? How did one answer make a later question possible, change it, or make it unnecessary? Give just enough business context to understand the decision. For design, debugging, or review, trace how a constraint or observation changed the options, hypotheses, or assessment of risk.
 
-## 用关键片段检验解释
+## Check the account against the record
 
-挑出最能说明方法的转折。回到当时可见的线索，指出哪条线索暴露了什么疑点。用原话或具体动作说明当时怎样处理，结果改变了什么。若存在多种合理解释，可对照它们会导向的不同结果。可以反过来想，跳过这一步会漏掉什么？有些问题问得过早、没有区分作用或漏了关键条件，照实指出。
+Pick the turns that reveal the method. Start with what was knowable then. Which clue raised a doubt? Use the actual question or action to show how it was handled and what changed. Compare competing interpretations by their consequences. What would we have missed by skipping this step? Call out questions that came too early, couldn't distinguish the options, or missed a condition.
 
-以当前对话或用户指定的材料为准。分清当时明确给出的依据、根据记录能作的解释、事后想到的改进。不要虚构提问者的意图或把后来的信息提前。记录不全时先讲有依据的部分，只有结论就说明能从结论学到什么。缺少复盘对象时请用户提供相关片段或指定记录。
+Use the conversation or materials the user specified. Separate stated reasons, interpretations supported by the record, and improvements suggested in hindsight. Don't invent motives or give people information they learned later. If the record is partial, explain what it supports. If only the conclusion survives, explain what it teaches. If there's nothing to review, ask for an excerpt or a record.
 
-## 让经验能在下一次用上
+## Make it transferable
 
-把本次的做法提炼成读者能识别的线索和可采取的判断动作。换一个情境或改变一个条件，示范怎样据此提出问题、比较选择或核验证据，以及何时可以跳过这一步。按实际价值取舍，不必把每个问题变成一条规则。
+Pair a recognizable cue with a judgment the reader can make. Change the setting or one condition. Show how to ask a better question, compare alternatives, or check evidence, and when the step can be skipped. Generalize selectively.
 
-方法和适用范围讲清就停。未决项可以用来解释遗漏，不替用户拍板或重新发起访谈。
+Stop once the method and its limits are clear. Use unresolved issues to explain gaps. Don't decide for the user or restart the interview.

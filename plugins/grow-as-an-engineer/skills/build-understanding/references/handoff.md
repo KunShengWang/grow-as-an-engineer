@@ -1,9 +1,9 @@
-# 按需整理与继续
+# Summarize or resume
 
-用户要整理时，给一份能单独阅读的简短笔记。保留目的、关键关系与成立条件、容易误解的地方、未核实事项及原文链接。需要时区分用户的自述和助手的解释，按实际问题合并重复内容。保留用户明确提出的后续兴趣，不替用户打分、布置课程或推断已经掌握。
+For a summary, write a short standalone note. Keep the goal, important relationships, conditions, likely misconceptions, open questions, and original links. Group repeats by question. Distinguish what the user reported from what you explained when it matters. Retain interests the user expressed. Don't infer mastery, grade them, or assign a course.
 
-交接复盘时，保留能说明方法的关键转折、证据和下次可用的判断，标清哪些是事后建议。续接时沿用记录中的问题，避免把复盘建议当成已确认的决定。
+For a retrospective, preserve the turning points, evidence, and decisions worth reusing. Label suggestions made in hindsight. On resumption, keep open questions open and don't treat suggestions as agreements.
 
-默认在对话中给出。仅在要求保存时使用指定位置，没有约定时写到当前任务目录的 `understanding.md`。更新已有记录时保留无关内容，去除敏感信息。
+Deliver in chat by default. Save only on request, at the specified location or, absent a convention, `understanding.md` in the task directory. Preserve unrelated content and omit sensitive details.
 
-续接只看用户提供的记录或指定路径。当前问题优先，核对会随时间变化的前提。直接解释指定部分。若只说“继续”，有明确断点就从那里继续，缺少方向时给出一两个可选切入点。无需重新做入门访谈或记忆测验。
+Resume from the supplied record or named path only. Prioritize the current question and recheck assumptions that may have changed. Go straight to the requested part. For “continue,” pick up at the last clear stopping point or offer one or two ways in. Skip the intake interview and memory test.

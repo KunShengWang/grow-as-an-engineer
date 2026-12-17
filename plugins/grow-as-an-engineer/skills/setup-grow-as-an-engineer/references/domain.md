@@ -1,7 +1,7 @@
-# 领域术语与架构决策
+# Domain language and architecture decisions
 
-涉及业务概念时优先使用项目已有术语。单一业务上下文通常读根目录 `GLOSSARY.md`。若存在 `GLOSSARY-MAP.md`，按索引只读当前任务相关的术语表。
+Use the project's terms. For a single business context, look in the root `GLOSSARY.md`. If `GLOSSARY-MAP.md` exists, follow it to the glossaries relevant to the task.
 
-设计、实现与评审前，查阅 `docs/adr/` 中相关的架构决策记录；多业务上下文还要查看对应模块的决策目录。若需求与已有决定冲突，指出对应记录、冲突点和需要确认的影响。
+Before design, implementation, or review, read relevant architecture decision records in `docs/adr/` and any decision directories for the affected modules. If requirements conflict with a decision, cite the record, identify the conflict, and explain what impact needs confirmation.
 
-缺少术语表或架构决策记录时按已有证据继续，不为初始化补造业务术语或历史决定。
+If records are missing, proceed with available evidence. Don't invent business terms or historical decisions during setup.

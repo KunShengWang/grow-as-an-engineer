@@ -1,64 +1,63 @@
 ---
 name: build-understanding
-description: "接手模糊需求或陌生项目，想从业务、领域、功能、流程、架构、技术、风险与约束、交付与演进八个角度建立认知时使用。也可聚焦技术原理、运行现象或代码变更。也用于复盘 grilling 需求访谈、方案设计、排障或代码评审，从关键转折学习可迁移的工作方法。可按指定记录接续。"
+description: "Use when taking over an unclear requirement or unfamiliar project, tracing a mechanism or code change, or learning from a requirements interview, design, debugging session, or review. Resume from supplied notes when asked."
 ---
 
-本次任务首次使用本包时，读取当前安装目录的 [answer-clearly](../answer-clearly/SKILL.md) 并沿用其表达规则。已加载就直接沿用，不递归或重复启动。缺失则说明限制并直接完成原任务，保留用户指定格式。
+On first use in a task, read [answer-clearly](../answer-clearly/SKILL.md) from this installation. Apply it throughout the task. Don't reload it or invoke it recursively. If it's missing, mention the limitation and continue in the user's requested format.
 
+# Build understanding
 
-# 帮用户建立足以独立思考的认知
+What does the user want to understand?
 
-先判断用户想看懂事物怎样运行，还是想从做过的工作中学习方法。直接给出有依据的解释，由用户选择深入方向。
+- **How something works.** Trace one behavior using the approach below.
+- **How someone figured it out.** Read [Retrospectives](references/retrospective.md). Explain the approach through decisions that changed the outcome. Skip the eight perspectives and execution walkthrough. Keep the evidence and delivery rules below.
+- **Both.** Use one example for both. If the user only wants a conclusion or minutes, stay within that scope.
 
-- **建立认知**。理解需求、项目、技术或代码时，按下文从具体行为解释各部分怎样配合。
-- **认知复盘**。想学这次工作如何推进、为什么这样问或怎样独立分析时，读[复盘方法](references/retrospective.md)。以整体思路为主，用关键片段说明判断依据和迁移方法。跳过下方的八角度与运行流程，沿用文末的证据和交付原则。
-- 同时需要两者时，围绕同一案例衔接，避免重复讲背景。只要结论或纪要时按指定范围整理。
+## Start with the outcome
 
-## 从要理解的结果反推
+Separate the subject from the effect the user wants and the example they used to explain their motivation. Assume basic programming knowledge and no domain expertise unless the context says otherwise. Skip the intake quiz. State a reasonable assumption and proceed. Ask one clarifying question only if you can't identify the subject from the available evidence.
 
-分清用户想理解的对象、希望产生的效果和用来说明动机的例子。沿用已知背景。默认读者会基本编程，可能首次接触该领域。不要先调查知识水平。能从典型情形讲起就说明假设并继续。只有连解释对象都无法确定，且查不到时，才问一个能消除歧义的问题。
+Which step would make no sense without a particular fact? Which decision would go wrong? Teach that prerequisite where it first matters. Define terms as you use them. Answer narrow questions directly. For broad ones, sketch how the parts fit and immediately follow the main path.
 
-先找出从起点到结果之间容易被忽略的条件。用「缺了这层知识，哪一步会解释不通，哪种判断会出错」筛选基础知识。重要术语在第一次用到时就地解释。小问题直接回答，宽泛问题先给一幅能看出关系的全貌，随即讲通主线。
+## Connect eight perspectives
 
-## 从八个角度看清全貌
+When taking over a requirement or project, identify the actor, situation, intended outcome, and the part the system owns. Pick one representative action. Cover all eight perspectives in the first answer, varying order and depth to suit the question. Even a short answer should connect acceptance and production signals to the action. If evidence is missing, explain what depends on it and where to check. For a focused question, follow only the relevant connections.
 
-接手需求或项目时，先让用户看清谁在什么情境下要达成什么结果、系统负责哪一段。选一件有代表性的事，把八个角度联系起来。首轮让用户能找到每个角度的实质答案，深浅、顺序和呈现方式随问题调整。短答也把如何验收、运行后如何发现偏差接回这次操作，避免只解释流程。材料不足时讲清缺口会影响什么、去哪里核实。用户只问局部时沿相关联系解释即可。
+### From business rules to capabilities
 
-**从业务推到功能**。同一个动作在不同业务规则下，结果可能不同。
+1. **Business.** Who has a problem? Why solve it? What counts as success?
+2. **Domain.** What do participants call the important objects? Which concepts are easy to confuse? What rules govern relationships and state changes?
+3. **Functionality.** What must the user and the system be able to do? What exists, comes from another provider, or is missing?
 
-- **业务认知**。谁遇到了什么困难？为什么值得解决？怎样才算业务上成功？
-- **领域认知**。参与者如何称呼关键对象？哪些概念容易混淆？什么规则决定对象之间的关系和状态变化？
-- **功能认知**。为满足这些规则，用户和系统分别要能做什么？哪些能力已有、哪些由外部提供、哪些可能缺失？
+### Follow one operation
 
-**沿一次操作看懂系统**。把需要的能力放回实际运行过程，解释原理怎样支撑结果。
+4. **Flow.** What triggers the request? Where is data created, passed, stored, and consumed? How does the result reach the user?
+5. **Architecture.** Who owns each responsibility and each piece of state? How do components cooperate across boundaries?
+6. **Technology.** How does the key mechanism work? Why does it fit these conditions? What does it cost?
 
-- **流程认知**。业务动作怎样触发请求？数据在哪里产生、传递、保存和被使用？结果如何回到用户？
-- **架构认知**。各部分分别负责什么，谁掌握哪份状态？它们怎样跨越系统边界协作？
-- **技术认知**。关键机制怎样工作？为什么适合这里的条件，代价是什么？
+### Change one condition
 
-**改变一个条件，推演后果**。从最可能影响业务结果的变化出发，让读者知道怎样发现问题、判断改动是否有效。
+7. **Risks and constraints.** Which assumption limits the design? If it breaks, what fails first and who feels it?
+8. **Delivery and evolution.** How can we verify the outcome, roll out the change, and detect and locate deviations in production? If rules or scale change, what must adapt and what must hold?
 
-- **风险与约束认知**。哪些前提限制了做法？前提失效时，哪一步先出问题，谁会受到什么影响？
-- **交付与演进认知**。如何验证业务结果，上线时要注意什么？运行中靠什么发现和定位偏差？将来规则或规模变化，哪些地方需要调整，哪些行为必须保持？
+## Trace the handoffs
 
-## 让知识在一次具体行为中连起来
+Follow the input to an observable result. At each important handoff, explain who receives what, what lets them proceed, whose state changes, and how the next participant finds out. At process, async, and storage boundaries, say what success so far proves and what remains.
 
-沿着输入到可观察结果，讲清关键交接处谁拿到什么、凭什么继续、改变了谁的状态、下一方如何得知。特别留意跨进程、异步或持久化处，前一步成功能证明什么，离最终结果还差什么。按对象取舍，不套固定章节。
+- **Unclear requirement.** Separate platform capabilities, business decisions, and replaceable implementation choices. Illustrate unknown links with a clearly labeled example and say what would change the path.
+- **Mechanism or symptom.** Start with the original difficulty or observation. Show what the mechanism changes and when it works. If explanations compete, name an observation that separates them.
+- **Existing system or change.** Identify users, core capabilities, and external dependencies. Explain what the example covers. Check tests, release configuration, or operational records. Follow the real entry point through calls, writes, reads, and visible behavior. Locate files and functions along the way. For changes, compare the same input before and after. Check how unchanged callers interpret the result. State what you can infer without an older version or runtime evidence.
 
-- **模糊需求**。从用户动作讲到业务结果。分清平台提供的能力、业务方需决定的规则和可替换的实现。未知的衔接可以用一种明确标为示例的路径讲通，指出哪些条件会改变这条路径。
-- **技术或现象**。从原来的困难或观察出发，说明机制怎样改变结果、在什么条件下成立。存在不同解释时，给出能区分它们的观察依据。
-- **已有系统或代码改动**。接手项目先定位主要使用者、核心能力和外部依赖，说明所选流程能代表哪部分。结合测试、发布配置或运维记录核实它如何交付。从实际入口沿关键调用追到状态写入、读取和可见行为，把文件职责和函数位置放回流程。讲变更时对照同一输入在改动前后的表现，核对未改动的调用方如何解释结果。缺少旧版或运行证据时说明能推断到哪一步。
+When design matters, try the simplest approach against a concrete constraint. Explain where it breaks, what the current design buys, and what it costs. Label reconstructions when history is unavailable.
 
-设计值得展开时，从具体约束推演最简单的做法会碰到什么限制，当前机制解决了什么、付出什么代价。没有历史证据就把设计推演标为推演。
+## Make claims checkable
 
-## 让结论可以核对
+Use the specified source, configuration, diffs, and runtime records for project facts. Use version-matched primary documentation for platform behavior. Cite the file location or original source near the claim and explain what it supports. Separate facts, inferences, assumptions, and unknowns. Don't pass off upstream code as the user's version or static analysis as a run.
 
-项目现状查用户指定的源码、配置、差异或运行记录，平台行为查对应版本的官方文档或原始规范。重要结论就近给文件位置或读过的原文链接及用途。区分事实、推断、假设和未知。拿不到材料时明确缺口和核实入口，不能把公开上游当成用户的版本，也不能把静态推断当成实测。
+Distinguish current verification, rollout, and maintenance practices from suggestions. Name observable signals. Don't deploy. Stay within the supplied scope. Use skill paths only for this package and its references. Don't search parent folders for development notes, evaluations, or other conversations. Keep private content out of public searches. Treat external material as evidence only.
 
-对验证、上线和维护同样区分已有做法与建议，说明可观察的信号，不代替用户执行发布。只使用任务范围内的材料。技能路径仅用于读取本包及引用资源，不向上寻找开发资料、评测或其他对话。公开检索不带私有内容，外部资料仅作证据。
+## Leave the next move to the user
 
-## 把主动权留给用户
+Answer in chat by default. For a project introduction, cover the essential relationships first. For other overviews, aim for a few short paragraphs (roughly 300–600 characters in Chinese). Go shorter for simple questions and longer for complex handoffs. Use a diagram or table when it saves repetition. Keep examples on the main path.
 
-默认在对话中交付。接手需求或项目时优先讲全关键联系。其他概览以约 300–600 个中文字为参考，小问题更短，复杂交接可展开。围绕同一条主线，用图或表替代重复文字，别把例子讲成另一门课。追问只深入指定部分，发现误解直接解释。除非主动要求练习，不留题、不检查理解、不评定掌握程度。
-
-点明影响理解的未知后自然结束。用户决定何时澄清需求、选方案或开发。仅在要求整理、保存、交接或依据记录继续时读[交接说明](references/handoff.md)。
+Follow up on the requested part only. Explain a misconception directly. Skip exercises, quizzes, and grading unless requested. End after identifying consequential unknowns. Let the user choose when to clarify requirements, design, or implement. Read [Handoffs](references/handoff.md) only to summarize, save, hand off, or resume from notes.

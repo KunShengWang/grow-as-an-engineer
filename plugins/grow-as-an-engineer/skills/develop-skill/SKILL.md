@@ -1,52 +1,52 @@
 ---
 name: develop-skill
-description: "从想法、现有 Skill 或失败对话出发，寻找并提炼成熟工作方法，评估能否复用，设计、编写、试用和改进 Skill。也可只讨论定位、评审指令或设计回归用例。"
+description: "Use when designing, evaluating, or improving a skill from an idea, existing workflow, or failed conversation. Also supports discussion, read-only review, and regression design."
 ---
 
-本次任务首次使用本包时，读取当前安装目录的 [answer-clearly](../answer-clearly/SKILL.md) 并沿用其表达规则。已加载就直接沿用，不递归或重复启动。缺失则说明限制并直接完成原任务，保留用户指定格式。
+On first use in a task, read [answer-clearly](../answer-clearly/SKILL.md) from this installation. Apply it throughout the task. Don't reload it or invoke it recursively. If it's missing, mention the limitation and continue in the user's requested format.
 
+# Teach a method that works
 
-# 把有效的工作方法教给模型
+The user owns the goal, key trade-offs, and permissions. Find a method that works, explain why it works, and leave implementation choices to the model using the skill. Give each responsibility one home. Load details on demand. Keep a reproducible case for each fix.
 
-用户决定目标、关键取舍与授权范围。AI 找到适合任务的工作方法，讲清它如何奏效，把具体执行留给使用 Skill 的模型。
-一项职责只写一处，细节按需加载。一次修复留下一个能复现问题的场景。
+## Define the job
 
-## 明确这次要做什么
+Is the user asking to discuss, diagnose, create, or iterate? Check project conventions and the examples they supplied. For discussion or read-only review, stop at advice. In an independent trial, use only the supplied input, named materials, and package. Keep maintenance context and evaluation answers out. Identify unavailable dependencies, manual substitutes, and unverified behavior separately.
 
-辨认请求是讨论、诊断、新建还是迭代。查项目约定和用户提供的实例。只讨论或只读评审就停在建议。独立试用仅用本次输入、指定材料与本包，不查找包外维护背景或评测。依赖缺失时区分实际读到的能力、手动替代方案和无法验证的行为。明确要求实现时，目标清楚就继续。只问会改变职责、产物或授权的问题，已有答案不再请示。
+If the user asked for implementation and the goal is clear, proceed. Ask only about decisions that change responsibilities, output, or authority. Reuse known answers.
 
-先分清用户描述的现象和希望达成的效果。把「强迫」「打断」等负面反馈视为要消除的阻碍，不能直接把现状写成成功标准。明确要求的练习仍按要求保留。短句有歧义时说明对意图的理解，若会反转目标且无从判断再澄清。
+Separate the symptom from the desired result. If the user says the skill interrupts them or forces a step, remove that friction. Preserve exercises they explicitly want. State your interpretation of an ambiguous request. Clarify if the alternatives reverse the goal and the evidence can't resolve it.
 
-动笔前简述谁在什么情况下遇到了什么困难，AI 做什么、用户保留哪些决定、怎样看出有用。说明触发、停止条件及交给下一步的最少信息。已有清晰定位就沿用。目标发生变化时，明确哪些旧判据已被替代。
+Before writing, briefly state who struggles with what, when it happens, what the agent does, what the user decides, and what success looks like. Identify the trigger, stopping point, and smallest useful handoff. Reuse a clear existing scope. If the goal changed, identify the criteria it supersedes.
 
-## 找到有效的工作方法
+## Find a method worth teaching
 
-设计或重做核心流程时，先问「擅长这件事的人怎样推进工作？上一步的结果怎样影响下一步？」从用户的成功经验、优秀 Skill、行业方法和一线实践中主动寻找答案。优先读用户指定的资料和项目已有实现，按需追到原文与依赖。即使没有可直接复用的工具，也可以借鉴方法。小修只核对受影响部分，没读到的关键材料标明缺口。
+How does a skilled practitioner approach this? How does one result change the next action? Look at the user's successes, existing skills, field practice, and established methods. Start with named sources and local implementations. Follow links and dependencies as needed. Borrow a method even when you can't reuse the tool. For a small fix, check just the affected parts. Flag key sources you couldn't read.
 
-用真实任务判断方法能解决哪一步的困难、依赖什么条件。缺少实践依据的想法作为待验证的假设。
+Use real tasks to find which step the method improves and what it assumes. Treat untested ideas as hypotheses.
 
-## 评估已有能力，只补缺口
+## Reuse what fits
 
-- 对照真实任务，比较候选的输入、行为、输出、结束位置和额外动作。按需检查宿主能否实际加载依赖。一次回答或现成工具已够用时，建议直接用。用户只要选型时到此为止。
-- 部分匹配时，判断能否可靠组合，或只需改造其中一段。两套指令冲突时按目标取舍，明确谁负责提问、决策、交接和停止。需要独立运行时，提取有用机制，去掉对原环境的依赖。只为剩余缺口编写新行为。
-- 用几句说明复用什么、改什么、为何舍弃其余部分。记录关键来源与版本或路径，区分借鉴机制与复制内容。引入第三方材料时核对许可，随包保留所需声明。研发依据和评测留在包外。
+- Compare inputs, behavior, results, side effects, and stopping points. Check actual host support for dependencies where relevant. If a direct answer or an existing tool suffices, recommend it. Stop here for selection requests.
+- For partial matches, check whether composition is reliable or one step needs adapting. Resolve conflicting instructions against the goal. Assign responsibility for asking, deciding, handing off, and stopping. For a standalone package, remove dependencies on the original environment.
+- Briefly explain what you kept, changed, or left out and why. Record key versions or paths. Distinguish copying from borrowing an idea. Check licenses and ship required notices. Keep research and evaluation material outside the runtime package.
 
-## 先写能暴露差异的用例
+## Write a revealing case first
 
-在写指令前记录最小输入、预期行为和一眼可见的失败。用普通做法或最接近的现有能力作对照。迭代时复用真实失败记录，找出第一次偏离处。未经观察的风险标为待测。替换案例专名，仍成立的才写成通用行为。对组合、多轮和反复修改的技能，按[试用与复盘](references/checks.md)选回归场景。
+Record minimal input, expected behavior, and an obvious failure before writing instructions. Compare against ordinary behavior or the closest existing skill. For an iteration, replay the original failure and find the first divergence. Mark unobserved risks as untested. Replace the example's proper nouns before turning it into a general rule. For multi-turn or composed skills, choose cases from [Trial design](references/checks.md).
 
-## 做最小实现
+## Make the smallest useful change
 
-按指定平台和位置工作。优先复用可用的官方 skill-creator 规范、初始化和校验工具，避免重建已有目录。目录与 name 一致，SKILL.md 的 YAML 含 name、description，正文说明如何判断下一步和停止。
+Use the requested platform and location. Prefer available official skill-creator guidance, scaffolding, and checks. Preserve existing directories. Match the folder to `name`. Include `name` and `description` in the YAML front matter of `SKILL.md`.
 
-- 描述写使用情境和相邻任务的区别。遵从显式调用或自动发现的偏好。保护用户已有改动，安装、发布和全局配置分别按授权执行。
-- 用工作方法组织正文。写清关键动作、为什么有效、根据什么反馈调整或停止。只给方法名或“认真分析”这样的要求，模型仍不知道如何推进。
-- 判断一条约束是否必要，试着问「换一种做法，会破坏方法、违反用户约定或降低结果的可靠性吗？」默认让模型根据任务选择具体做法。例如 TDD 先观察测试因预期原因失败，确认它能发现行为缺失，再用最小实现让它通过。测试框架和命令可由模型根据项目选择。
-- 检查规则组合后是否把可选行为变成强制流程。修复失败时优先补全方法中缺失的判断依据或删掉误导性要求，避免把单次案例写成通用规定。
-- references/ 放按需资料并注明读取条件。脚本处理可重复的确定性操作，模板按需放 assets/。
+- Describe when to use the skill and how it differs from adjacent tasks. Respect manual and automatic invocation preferences. Preserve existing edits. Treat installation, publication, and global configuration as separate permissions.
+- Teach the actions, why they work, and which feedback changes or ends the process. A method name or “analyze carefully” doesn't tell the model what to do next.
+- Would a different approach break the method, violate an agreement, or reduce reliability? If not, leave the choice open. TDD requires seeing a test fail for the expected reason before writing the smallest passing change. The project can determine the framework and command.
+- Check whether combined rules make an optional step compulsory. Repair missing decision criteria or remove misleading instructions before adding exceptions for one case.
+- Put optional detail and its loading conditions in `references/`, deterministic operations in scripts, and templates in `assets/` as needed.
 
-## 验证再交付
+## Verify and hand off
 
-检查结构、元数据、引用和实际脚本。复测原任务、关键变体和相关旧能力。失败时先区分触发、指令、资料、权限、依赖或模型波动。只修有证据的原因。
+Check structure, metadata, links, and actual scripts. Replay the original task, important variants, and related prior behavior. Isolate triggering, instructions, references, permissions, dependencies, and model variation before fixing a cause. Change only what the evidence supports.
 
-交付可用路径、最短调用示例、实际测试结果和未验证项。已安装则核对源码、安装副本及宿主发现情况。
+Give the usable path, shortest invocation, actual results, and unverified areas. If installed, compare the source, installed copy, and path discovered by the host.

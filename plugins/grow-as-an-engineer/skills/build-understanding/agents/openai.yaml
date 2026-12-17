@@ -1,4 +1,4 @@
 interface:
-  display_name: "建立认知与复盘"
-  short_description: "从八个角度看懂需求与项目，或从访谈、设计与排障过程学习可复用的方法"
-  default_prompt: "请用 $build-understanding 帮我看懂当前问题。若我要求复盘，请从关键转折讲清整体思路和下次可用的方法。"
+  display_name: "Build Understanding"
+  short_description: "Trace how a system works or learn from a past decision"
+  default_prompt: "Use $build-understanding to help me understand this problem. For a retrospective, show what changed the direction and what I can reuse."
