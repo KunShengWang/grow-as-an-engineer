@@ -1,7 +1,0 @@
-interface:
-  display_name: "简明回答"
-  short_description: "抓住当前问题，补足理解所需的关键信息，删去重复和无关的内容"
-  default_prompt: "请用 $answer-clearly 重新解释上一条回答，保留关键依据，直接说清我关心的问题。"
-
-policy:
-  allow_implicit_invocation: false

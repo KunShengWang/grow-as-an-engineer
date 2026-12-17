@@ -1,0 +1,116 @@
+"""Offline Codex CLI install/upgrade/restore checks in a NEW home only."""
+from pathlib import Path
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from verify import inventory, verify, NAME
+
+def test(base):
+    home = base / "home"
+    work = base / "project"
+    home.mkdir()
+    work.mkdir()
+    env = dict(os.environ, CODEX_HOME=str(home))
+    def cli(*args):
+        return subprocess.run(["codex", *args], env=env, cwd=work, capture_output=True,
+                              encoding="utf8", errors="replace", check=True).stdout
+
+    print(cli("--version").strip())
+    def listed():
+        server = subprocess.Popen(["codex", "app-server", "--disable", "remote_plugin", "--disable", "apps"],
+                                  env=env, cwd=work, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                  stderr=subprocess.DEVNULL, encoding="utf8")
+        try:
+            for idx, (method, params) in enumerate([
+                ("initialize", {"clientInfo": {"name": "probe", "version": "1"}}),
+                ("skills/list", {"cwds": [str(work)], "forceReload": True})
+            ], 1):
+                print(json.dumps(dict(method=method, params=params, id=idx)), file=server.stdin, flush=True)
+                for line in server.stdout:
+                    msg = json.loads(line)
+                    if msg.get("id") == idx:
+                        result = msg["result"]
+                        break
+            data = result["data"][0]
+            assert not data["errors"], data["errors"]
+            return [s for s in data["skills"] if s["enabled"] and s["name"].startswith(NAME + ":")]
+        finally:
+            server.stdin.close()
+            try:
+                server.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                server.terminate()
+                server.wait(timeout=5)
+
+    release = ROOT
+    previous = base / "fixture"
+    from package import build
+    build(previous)
+    manifest = previous / "plugins" / NAME / ".codex-plugin/plugin.json"
+    doc = json.loads(manifest.read_text(encoding="utf8"))
+    doc["version"] = "0.0.9"
+    manifest.write_text(json.dumps(doc), encoding="utf8")
+    plugin = NAME + "@grow-local"
+    def install(path, version):
+        cli("plugin", "marketplace", "add", str(path))
+        cli("plugin", "add", plugin)
+        assert NAME in cli("plugin", "list")
+        found = listed()
+        assert len(found) == 13 and all(version in Path(s["path"]).parts for s in found)
+        cache = home / "plugins/cache/grow-local" / NAME / version
+        assert inventory(cache) == inventory(path / "plugins" / NAME)
+        if version == "0.1.0":
+            verify(cache)
+        print(version, len(found), "discovered, cache matches")
+
+    def remove():
+        cli("plugin", "remove", plugin)
+        cli("plugin", "marketplace", "remove", "grow-local")
+        assert not listed()
+        assert not any((home / "plugins/cache/grow-local").rglob("SKILL.md"))
+        print("removed, 0 entries")
+
+    install(release, "0.1.0")
+    personal = home / "skills/ask-wsk"
+    shutil.copytree(ROOT / "plugins" / NAME / "skills/ask-wsk", personal)
+    for name in ("spec.md", "工程实践记录.md"):
+        (work / name).write_text("keep", encoding="utf8")
+    other = base / "other"
+    marketplace = other / ".agents/plugins/marketplace.json"
+    marketplace.parent.mkdir(parents=True)
+    info = json.loads((release / ".agents/plugins/marketplace.json").read_text())
+    info["name"] = "other"
+    info["plugins"][0]["name"] = "sample"
+    info["plugins"][0]["source"]["path"] = "./sample"
+    marketplace.write_text(json.dumps(info))
+    doc["name"] = "sample"
+    target = other / "sample/.codex-plugin/plugin.json"
+    target.parent.mkdir(parents=True)
+    target.write_text(json.dumps(doc))
+    shutil.copytree(personal, other / "sample/skills/ask-wsk")
+    cli("plugin", "marketplace", "add", str(other))
+    cli("plugin", "add", "sample@other")
+    def preserved():
+        return [inventory(d) for d in (personal, work, home / "plugins/cache/other")]
+    original = preserved()
+    assert all(original)
+    for path, version in [(previous, "0.0.9"), (release, "0.1.0"), (previous, "0.0.9"), (release, "0.1.0")]:
+        remove()
+        assert preserved() == original and "sample" in cli("plugin", "list")
+        install(path, version)
+    remove()
+    assert preserved() == original
+    print("personal skill, separate plugin and project files unchanged")
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        test(Path(tmp))
+        import time
+        time.sleep(2)
