@@ -1,6 +1,33 @@
 # 维护与贡献
 
-本文件记录仓库的提交格式、验证方式和发行维护约定。修改 Skill 时也要遵守仓库根目录的 `AGENTS.md` 与 `VISION.md`。
+本文件记录仓库的提交格式、验证方式和发行维护约定。修改 Skill 时请说明它解决了什么实际问题，以及怎样验证改动。
+
+## 本地安装
+
+尚未发布到 GitHub 时，在本地源码仓库根目录或解压后含 `.agents` 的发行目录执行。Git 和本地来源共用 `grow-local`，只选一种。已从旧版 `dist/0.1.0` 安装的用户可继续使用原目录。
+
+```powershell
+codex plugin marketplace add (Get-Location).Path
+codex plugin add grow-as-an-engineer@grow-local
+```
+
+**更新本地安装**　先更新原目录中的发行文件，再执行 `codex plugin add grow-as-an-engineer@grow-local`。本地路径不会通过 Git 市场更新命令拉取新文件。若目录已变，按下方步骤切换来源。
+
+**卸载**　可在桌面端插件详情中卸载，或执行第一条命令。需要一并移除来源时再执行第二条。保留来源可用 `codex plugin add grow-as-an-engineer@grow-local` 恢复。移除来源后用 `codex plugin marketplace list` 确认。个人技能和项目中的工程记录不需要删除。
+
+```powershell
+codex plugin remove grow-as-an-engineer@grow-local
+codex plugin marketplace remove grow-local
+```
+
+**回退或切换来源**　先确认旧发行包可用或目标标签包含根市场清单，记下当前来源和版本。卸载并移除原来源后，按本地步骤添加旧包，或在 GitHub 添加市场命令末尾加 `--ref <已发布的标签>`，再安装插件。固定标签会停留在该版本。恢复跟随默认分支时重新添加不带 `--ref` 的来源。若更新失败，先检查版本和来源，保留仍可用的安装。
+
+## 目录约定
+
+- `.agents/plugins/marketplace.json` 负责发现插件。
+- `plugins/grow-as-an-engineer/` 是 Codex 安装时复制的目录。清单位于 `.codex-plugin/`，每个入口独占 `skills/<名称>/`，第三方许可证在 `licenses/`。
+- `scripts/` 用于构建和校验，`tests/` 用于可复现的安装和升级测试。
+- `docs/README-release.md` 是下载包内的使用说明。构建结果和个人记录不入库。
 
 ## 提交信息
 
@@ -37,16 +64,23 @@ fix(tdd): 明确数据库失败分支的预期行为
 
 修改 Skill 前先识别对应的真实失败场景和成功标准。修改后保留旧评估记录，并针对该失败场景复测。不要把插件入口被发现等同于模型已成功调用。
 
-在 Windows PowerShell 中可运行：
+需要 Python 3.11、Git 和 Codex CLI。在仓库根目录用 PowerShell 运行以下命令。每次构建使用新的输出目录。
 
 ```powershell
-python tools/package.py .scratch/package-check
-python tools/verify.py .scratch/package-check
-python tools/verify.py dist/0.1.0
-python evaluations/v0.1.0/lifecycle.py
+python scripts/package.py .scratch/package-check
+python scripts/verify.py .scratch/package-check
+python scripts/verify.py plugins/grow-as-an-engineer
+python tests/lifecycle.py
+python tests/git_marketplace.py
 ```
 
-`package.py` 只创建新的输出目录。当前构建工具的插件版本仍固定为 `0.1.0`。增加发行版本前，需要先让版本号成为构建参数，并为新版建立独立发行目录，再执行源码与发行包比对。
+插件的唯一源码位于 [plugins/grow-as-an-engineer/](plugins/grow-as-an-engineer/)。仓库市场和独立发行包使用相同的目录结构。修改 Skill 后更新构建脚本中的文件清单，运行校验以防遗漏资料或混入无关文件。发布时更新插件清单版本、版本记录、发行说明和生命周期测试中的预期版本。请勿提交生成的 dist 目录、原始对话、个人工程记录或项目草稿。
+
+两个生命周期测试均使用临时 CODEX_HOME。第一个验证本地安装和用户文件保护。第二个把 Git 地址映射到临时仓库，通过 CLI 和 app-server 验证原地升级、重复升级、按标签回退与卸载。强制刷新后应看到新版的 13 个入口，普通读取有时仍返回旧缓存。发布后还需从真实远端验证。
+
+### 验证范围
+
+Windows 和 Codex CLI 0.146.0 已通过上述测试。当前会话自动刷新、同名 Skill 的模型级选择、完整需求访谈及真实项目从需求到复盘的连续流程仍需实测。复测时请使用脱敏样例，描述输入、预期、实际结果和局限。
 
 ## 来源和版权
 
