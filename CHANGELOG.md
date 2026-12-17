@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-12-17
+
+- Follow one example in `build-understanding` and show how each step makes the next one possible. On follow-up questions, pick up at the first missing link.
+- Use the eight perspectives to check for gaps during a project walkthrough. Focus the first answer on the relationships that explain the chosen action.
+- In retrospectives, connect evidence to the decisions it changed and what happened next.
+
 ## 0.1.1 — 2026-12-17
 
 - Use English for display names, descriptions, prompts, instructions, and references. Keep all 13 invocation names and policies.

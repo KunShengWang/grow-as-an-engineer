@@ -43,7 +43,7 @@ codex plugin marketplace add KunShengWang/grow-as-an-engineer
 codex plugin add grow-as-an-engineer@grow-local
 ```
 
-Already pinned to `--ref v0.1.0`? See [Switch versions](CONTRIBUTING.md#switch-versions). You can also [install from a local checkout](CONTRIBUTING.md#local-installation).
+Pinned to a tag with `--ref`? See [Switch versions](CONTRIBUTING.md#switch-versions). You can also [install from a local checkout](CONTRIBUTING.md#local-installation).
 
 ### Try it on your project
 
@@ -55,6 +55,10 @@ Trace what happens from the moment I click Save to the database write
 and the UI update. Show me the code and flag what needs a runtime check.
 Don't change anything yet.
 ```
+
+In v0.1.2, `build-understanding` follows one example and explains how each step leads to the next. If you lose the thread, ask about the exact step that puzzled you.
+
+> The second click inserted zero rows. How can I tell whether the article was already saved or the write failed?
 
 Already have a task? Start there.
 
@@ -94,7 +98,7 @@ For an installation tracking the default branch, run `codex plugin marketplace u
 
 Run `codex plugin remove grow-as-an-engineer@grow-local` to uninstall. If you no longer need the marketplace, run `codex plugin marketplace remove grow-local`.
 
-The v0.1.1 instructions are in English. You can ask questions in your own language. We tested installation, upgrades, removal, and discovery of all 13 skills on Windows in isolated environments. Automatic refresh in an open desktop conversation, model selection between identically named skills, and a full project walkthrough are still open checks. See [Contributing](CONTRIBUTING.md).
+The skill instructions are in English. You can ask questions in your own language. We tested installation, upgrades, rollback, removal, and discovery of all 13 skills in isolated environments on macOS for v0.1.2. Earlier testing covered Windows for v0.1.1. Automatic refresh in an open desktop conversation, model selection between identically named skills, and a full project walkthrough are still open checks. See [Contributing](CONTRIBUTING.md).
 
 ## Standing on the shoulders of giants
 

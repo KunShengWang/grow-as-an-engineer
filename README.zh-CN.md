@@ -6,7 +6,7 @@
 
 Grow as an Engineer 是一个包含 13 个 Skill 的 Codex 插件。接手陌生项目时，它帮你看懂一次操作在代码里是怎么完成的。实现需求时，它会在关键处解释为什么这样设计、遇到了什么问题、哪些测试证明了修复有效。
 
-[快速开始](#快速开始) · [选择合适的-skill](#选择合适的-skill) · [更新与卸载](#更新与卸载)
+[快速开始](#快速开始) · [选择合适的 Skill](#选择合适的-skill) · [更新与卸载](#更新与卸载)
 
 ## 为什么做这个项目
 
@@ -43,7 +43,7 @@ codex plugin marketplace add KunShengWang/grow-as-an-engineer
 codex plugin add grow-as-an-engineer@grow-local
 ```
 
-如果你之前用 `--ref v0.1.0` 固定了版本，请按[切换版本指南](CONTRIBUTING.md#switch-versions)更新。另见[本地安装指南](CONTRIBUTING.md#local-installation)。
+如果你之前用 `--ref` 固定了版本，请按[切换版本指南](CONTRIBUTING.md#switch-versions)更新。另见[本地安装指南](CONTRIBUTING.md#local-installation)。
 
 ### 在自己的项目里试一次
 
@@ -54,6 +54,10 @@ $grow-as-an-engineer:build-understanding
 带我走一遍用户点击「收藏」后，到数据保存、页面更新的完整过程。
 结合项目里的代码，指出哪些地方还需要运行验证。先别改代码。
 ```
+
+从 v0.1.2 起，`build-understanding` 会沿着一个例子，讲清楚每一步的结果如何影响下一步。哪一步没跟上，可以直接追问。
+
+> 第二次点击时，数据库新增了零行。怎么判断文章已经收藏过，还是这次写入失败了？
 
 如果已经有明确的任务，可以直接开始开发。
 
@@ -67,7 +71,7 @@ $grow-as-an-engineer:implement-with-learning
 
 ```text
 $grow-as-an-engineer:build-understanding
-根据engineering-notes.md 和相关测试，复盘这次误判是怎么定位的。
+根据工程记录和相关测试，复盘这次误判是怎么定位的。
 如果第二次点击改成取消收藏，原来的哪些判断和测试就不成立了？
 ```
 
@@ -87,11 +91,11 @@ $grow-as-an-engineer:build-understanding
 
 ## 更新与卸载
 
-从 GitHub 安装后，运行 `codex plugin marketplace upgrade grow-local` 更新。用 `codex plugin list` 查看版本。已有对话可能保留旧指令，先刷新插件列表，仍未生效时再新建对话。
+如果安装时跟随 GitHub 默认分支，运行 `codex plugin marketplace upgrade grow-local` 更新。用 `codex plugin list` 查看版本。已有对话可能保留旧指令，先刷新插件列表，仍未生效时再新建对话。
 
 卸载时运行 `codex plugin remove grow-as-an-engineer@grow-local`。如果也不再需要这个市场，再运行 `codex plugin marketplace remove grow-local`。
 
-v0.1.1 的技能说明使用英文，你可以继续用中文提问。已在 Windows 隔离环境验证安装、升级、卸载及 13 个入口的发现。桌面端当前对话自动刷新、与同名插件共存时的模型选择和真实项目全流程仍待验证。参见[贡献与验证指南](CONTRIBUTING.md)。
+技能说明使用英文，你可以继续用中文提问。v0.1.2 已在 macOS 隔离环境验证安装、升级、回退和卸载，并确认 Codex 能发现全部 13 个技能。此前的 Windows 验证针对 v0.1.1。桌面端当前对话自动刷新、与同名插件共存时的模型选择和真实项目全流程仍待验证。参见[贡献与验证指南](CONTRIBUTING.md)。
 
 ## 站在巨人的肩膀上看世界
 

@@ -19,9 +19,19 @@ Separate the subject from the effect the user wants and the example they used to
 
 Which step would make no sense without a particular fact? Which decision would go wrong? Teach that prerequisite where it first matters. Define terms as you use them. Answer narrow questions directly. For broad ones, sketch how the parts fit and immediately follow the main path.
 
+## Build a connected model
+
+Before explaining, identify what the user wants to be able to explain, decide, or do at the end of this task. Find the few concepts and relationships that make that outcome intelligible. Order them by dependency and cause, rather than by the order in which related facts come to mind. Introduce each prerequisite where the next step depends on it.
+
+Follow one useful example through the main path. At each step, explain what comes in, what changes, and how that result enables or constrains the next step. Name a term when it helps explain that link. Keep concepts that play different roles distinct, especially when confusing them would break the user's mental model. A diagram or table should expose relationships, not turn the explanation into a catalogue.
+
+Keep the main explanation centered on the user's intended understanding. Include adjacent concerns only when they explain a dependency, affect the user's decision, or prevent a likely consequential misunderstanding. Label genuinely optional context and leave it out when it adds breadth without strengthening the model. If the user identifies a confusing point, find the earliest missing premise or link and repair it there. Don't restart the whole explanation, append another survey, or turn the repair into a quiz unless requested.
+
+Choose the method for the task phase. Explain a mechanism through its causal steps. Explain a system through a representative operation and its handoffs. Explain a work process through evidence-backed decisions and how they changed what happened next. These methods can connect when the user wants both, but do not force one onto the other.
+
 ## Connect eight perspectives
 
-When taking over a requirement or project, identify the actor, situation, intended outcome, and the part the system owns. Pick one representative action. Cover all eight perspectives in the first answer, varying order and depth to suit the question. Even a short answer should connect acceptance and production signals to the action. If evidence is missing, explain what depends on it and where to check. For a focused question, follow only the relevant connections.
+When taking over a requirement or project, identify the actor, situation, intended outcome, and the part the system owns. Pick one representative action. Use the eight perspectives below to check for important omissions, then organize the explanation around the relationships that help the user understand that action. Do not turn the perspectives into eight required sections or give each equal detail. Connect acceptance and production signals to the action when they matter to the requested understanding. If evidence is missing, explain what depends on it and where to check. For a focused question, follow only the relevant connections.
 
 ### From business rules to capabilities
 
