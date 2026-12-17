@@ -66,6 +66,7 @@ def test(base, native):
     meta = package / ".codex-plugin/plugin.json"
     original = meta.read_bytes()
     data = json.loads(original)
+    current_version = data["version"]
     data["version"] = "0.0.9"
     meta.write_text(json.dumps(data))
     note = package / "skills/ask-wsk/SKILL.md"
@@ -85,7 +86,7 @@ def test(base, native):
     snapshot("old")
     run("git", "tag", "v0.0.9")
     old_inventory = inventory(old_path / NAME)
-    (work / "工程实践记录.md").write_text("keep")
+    (work / "engineering-notes.md").write_text("keep")
     personal = home / "skills/ask-wsk"
     shutil.copytree(old_path / NAME / "skills/ask-wsk", personal)
     baseline = inventory(work), inventory(personal)
@@ -107,7 +108,7 @@ def test(base, native):
     def check(version, expected=None):
         default = call(3, 'skills/list', {'cwds': [str(work)]})['data'][0]
         paths = [s['path'] for s in default['skills'] if s['enabled'] and s['name'].startswith(NAME + ':')]
-        print('ordinary read', len(paths), Path(paths[0]).parents[1].name if paths else '')
+        print('ordinary read', len(paths), Path(paths[0]).parents[2].name if paths else '')
         result = call(2, "skills/list", {"cwds": [str(work)], "forceReload": True})["data"][0]
         assert not result["errors"], result["errors"]
         found = [s for s in result["skills"] if s["enabled"] and s["name"].startswith(NAME + ":")]
@@ -120,7 +121,7 @@ def test(base, native):
         cache = home / "plugins/cache" / MARKET / NAME / version
         assert all(Path(s["path"]).is_relative_to(cache) for s in found)
         assert inventory(cache) == (expected or inventory(package))
-        if version == "0.1.0":
+        if version == current_version:
             assert inventory(cache) == inventory(ROOT / source)
 
     try:
@@ -135,9 +136,9 @@ def test(base, native):
         note.write_bytes(content)
         snapshot("new")
         plugin("marketplace", "upgrade", MARKET)
-        check("0.1.0")
+        check(current_version)
         plugin("marketplace", "upgrade", MARKET)
-        check("0.1.0")
+        check(current_version)
         plugin("remove", PLUGIN)
         plugin("marketplace", "remove", MARKET)
         check(None)
@@ -160,11 +161,11 @@ if __name__ == "__main__":
             test(Path(tmp.name) / mode, mode == "native")
     finally:
         # Windows may still hold a Git file after the CLI returns.
-        for attempt in range(21):
+        for attempt in range(81):
             try:
                 tmp.cleanup()
                 break
             except PermissionError:
-                if attempt == 20:
+                if attempt == 80:
                     raise
                 time.sleep(0.25)

@@ -54,6 +54,7 @@ def test(base):
     build(previous)
     manifest = previous / "plugins" / NAME / ".codex-plugin/plugin.json"
     doc = json.loads(manifest.read_text(encoding="utf8"))
+    current_version = doc["version"]
     doc["version"] = "0.0.9"
     manifest.write_text(json.dumps(doc), encoding="utf8")
     plugin = NAME + "@grow-local"
@@ -65,8 +66,12 @@ def test(base):
         assert len(found) == 13 and all(version in Path(s["path"]).parts for s in found)
         cache = home / "plugins/cache/grow-local" / NAME / version
         assert inventory(cache) == inventory(path / "plugins" / NAME)
-        if version == "0.1.0":
+        if version == current_version:
             verify(cache)
+            for skill in found:
+                assert skill["description"].strip()
+                text = json.dumps(skill.get("interface"), ensure_ascii=False) + skill["description"]
+                assert not any("\u4e00" <= c <= "\u9fff" for c in text), skill["name"]
         print(version, len(found), "discovered, cache matches")
 
     def remove():
@@ -76,10 +81,10 @@ def test(base):
         assert not any((home / "plugins/cache/grow-local").rglob("SKILL.md"))
         print("removed, 0 entries")
 
-    install(release, "0.1.0")
+    install(release, current_version)
     personal = home / "skills/ask-wsk"
     shutil.copytree(ROOT / "plugins" / NAME / "skills/ask-wsk", personal)
-    for name in ("spec.md", "工程实践记录.md"):
+    for name in ("spec.md", "engineering-notes.md"):
         (work / name).write_text("keep", encoding="utf8")
     other = base / "other"
     marketplace = other / ".agents/plugins/marketplace.json"
@@ -100,7 +105,7 @@ def test(base):
         return [inventory(d) for d in (personal, work, home / "plugins/cache/other")]
     original = preserved()
     assert all(original)
-    for path, version in [(previous, "0.0.9"), (release, "0.1.0"), (previous, "0.0.9"), (release, "0.1.0")]:
+    for path, version in [(previous, "0.0.9"), (release, current_version), (previous, "0.0.9"), (release, current_version)]:
         remove()
         assert preserved() == original and "sample" in cli("plugin", "list")
         install(path, version)
