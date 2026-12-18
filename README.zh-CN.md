@@ -4,7 +4,7 @@
 
 **让 AI 帮你更快地交付，也让你从每次开发中学到工程经验。**
 
-Grow as an Engineer 是一个包含 13 个 Skill 的 Codex 插件。接手陌生项目时，它帮你看懂一次操作在代码里是怎么完成的。实现需求时，它会在关键处解释为什么这样设计、遇到了什么问题、哪些测试证明了修复有效。
+Grow as an Engineer 是一个包含 14 个 Skill 的 Codex 插件。接手陌生项目时，它帮你看懂一次操作在代码里是怎么完成的。实现需求时，它会在关键处解释为什么这样设计、遇到了什么问题、哪些测试证明了修复有效。
 
 [快速开始](#快速开始) · [选择合适的 Skill](#选择合适的-skill) · [更新与卸载](#更新与卸载)
 
@@ -77,7 +77,7 @@ $grow-as-an-engineer:build-understanding
 
 ## 选择合适的 Skill
 
-13 个 Skill 可以单独使用。拿不准从哪里开始，就用 `$grow-as-an-engineer:ask-wsk` 描述你手上的材料和目标。它只给建议，由你决定下一步。
+14 个 Skill 可以单独使用。拿不准从哪里开始，就用 `$grow-as-an-engineer:ask-wsk` 描述你手上的材料和目标。它只给建议，由你决定下一步。
 
 | 我现在想做什么 | 可以用 |
 | --- | --- |
@@ -85,9 +85,21 @@ $grow-as-an-engineer:build-understanding
 | 看懂陌生系统、代码改动，或复盘一次访谈与开发 | [build-understanding](plugins/grow-as-an-engineer/skills/build-understanding/SKILL.md) |
 | 通过追问厘清需求，把共识写成规格，再拆成可验证的任务 | [grilling](plugins/grow-as-an-engineer/skills/grilling/SKILL.md) · [to-spec](plugins/grow-as-an-engineer/skills/to-spec/SKILL.md) · [to-tickets](plugins/grow-as-an-engineer/skills/to-tickets/SKILL.md) |
 | 完成一个任务，沿途理解关键判断，保留改动供自己提交 | [implement-with-learning](plugins/grow-as-an-engineer/skills/implement-with-learning/SKILL.md) |
+| 提交或推送前，核对暂存内容、待推送提交和排除项 | [review-before-delivery](plugins/grow-as-an-engineer/skills/review-before-delivery/SKILL.md) |
 | 单独讨论模块设计、用测试驱动实现，或评审代码和需求是否一致 | [codebase-design](plugins/grow-as-an-engineer/skills/codebase-design/SKILL.md) · [tdd](plugins/grow-as-an-engineer/skills/tdd/SKILL.md) · [code-review](plugins/grow-as-an-engineer/skills/code-review/SKILL.md) |
 | 解释一次工程取舍，或把复杂回答讲得更简明 | [explain-engineering](plugins/grow-as-an-engineer/skills/explain-engineering/SKILL.md) · [answer-clearly](plugins/grow-as-an-engineer/skills/answer-clearly/SKILL.md) |
 | 把反复奏效的工作方法做成自己的 Skill | [develop-skill](plugins/grow-as-an-engineer/skills/develop-skill/SKILL.md) |
+
+### 提交前先看范围
+
+```text
+$grow-as-an-engineer:review-before-delivery
+只预览。哪些改动会进入本次提交？推送到 origin/main 时还会带上哪些旧提交？
+```
+
+同一文件里，只有已暂存的部分会进入新提交。预览会单列未暂存的改动和未跟踪的文件。执行需要 Git、`python3` 和三个受信任的[插件钩子](plugins/grow-as-an-engineer/hooks/hooks.json)。未信任时仅使用预览。
+
+**信任前请注意**，即使没有进行审阅，Bash 钩子也会拦截匹配的 Codex 直接提交和推送命令。它仅覆盖匹配的调用。要执行操作，请在同一对话下一条消息中单独回复报告指定的确认短语。30 分钟后或仓库状态变化后需要重新审阅。
 
 ## 更新与卸载
 
@@ -95,7 +107,7 @@ $grow-as-an-engineer:build-understanding
 
 卸载时运行 `codex plugin remove grow-as-an-engineer@grow-local`。如果也不再需要这个市场，再运行 `codex plugin marketplace remove grow-local`。
 
-技能说明使用英文，你可以继续用中文提问。v0.1.2 已在 macOS 隔离环境验证安装、升级、回退和卸载，并确认 Codex 能发现全部 13 个技能。此前的 Windows 验证针对 v0.1.1。桌面端当前对话自动刷新、与同名插件共存时的模型选择和真实项目全流程仍待验证。参见[贡献与验证指南](CONTRIBUTING.md)。
+技能说明使用英文，你可以继续用中文提问。v0.2.0 已在 macOS 隔离环境验证安装、升级、回退和卸载，并确认 Codex 能发现全部 14 个技能。此前的 Windows 验证针对 v0.1.1。桌面端当前对话自动刷新、与同名插件共存时的模型选择和真实项目全流程仍待验证。参见[贡献与验证指南](CONTRIBUTING.md)。
 
 ## 站在巨人的肩膀上看世界
 

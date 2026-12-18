@@ -45,11 +45,14 @@ Use Python 3.11, Git, and Codex CLI. Choose a new output directory for each buil
 python scripts/package.py .scratch/package-check
 python scripts/verify.py .scratch/package-check
 python scripts/verify.py plugins/grow-as-an-engineer
+python -B -m unittest discover -s tests -v
 python tests/lifecycle.py
 python tests/git_marketplace.py
 ```
 
-Update the package file list when adding files. Check all entry points, references, descriptions, and invocation policies. Both lifecycle tests run with a temporary `CODEX_HOME`. The first checks local installation and user file preservation. The second maps the Git URL to a temporary repository to test CLI and app-server upgrades, repeated updates, rollback, and removal. A forced refresh should find 13 skills at the new version. Ordinary reads may return cached results.
+Update the package file list when adding files. Check all entry points, references, descriptions, and invocation policies. Both lifecycle tests run with a temporary `CODEX_HOME`. The first checks local installation, hook discovery and user file preservation. The second maps the Git URL to a temporary repository to test CLI and app-server upgrades, repeated updates, rollback, and removal. A forced refresh should find every skill in the package list. Ordinary reads may return cached results.
+
+Test delivery in a disposable repository with a local bare remote. Include an outgoing commit and a partially staged file. Verify that the preview distinguishes them and excludes unstaged work. Review the three plugin hooks before trusting them. Use only one hook source. Check that a follow-up question invalidates the approval request and that a changed snapshot stops delivery.
 
 Discovery alone doesn't prove model behavior. Test actual calls on sanitized examples. Record the input, expected behavior, observations, and limitations. Before a release, update the plugin version, changelog, and release notes. After publishing, check the real Git source.
 

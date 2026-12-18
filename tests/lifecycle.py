@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from verify import inventory, verify, NAME
+from verify import inventory, verify, NAME, SKILLS
 
 def test(base):
     home = base / "home"
@@ -28,7 +28,9 @@ def test(base):
                                   stderr=subprocess.DEVNULL, encoding="utf8")
         try:
             for idx, (method, params) in enumerate([
-                ("initialize", {"clientInfo": {"name": "probe", "version": "1"}}),
+                ("initialize", {"clientInfo": {"name": "probe", "version": "1"},
+                                "capabilities": {"experimentalApi": True}}),
+                ("hooks/list", {"cwds": [str(work)]}),
                 ("skills/list", {"cwds": [str(work)], "forceReload": True})
             ], 1):
                 print(json.dumps(dict(method=method, params=params, id=idx)), file=server.stdin, flush=True)
@@ -37,9 +39,16 @@ def test(base):
                     if msg.get("id") == idx:
                         result = msg["result"]
                         break
+                if method == "hooks/list":
+                    hooks = result["data"][0]
+                    assert not hooks["errors"], hooks
+                    events = [h["eventName"] for h in hooks["hooks"]
+                              if h["pluginId"] == plugin and h["enabled"]]
             data = result["data"][0]
             assert not data["errors"], data["errors"]
-            return [s for s in data["skills"] if s["enabled"] and s["name"].startswith(NAME + ":")]
+            found = [s for s in data["skills"] if s["enabled"] and s["name"].startswith(NAME + ":")]
+            assert sorted(events) == (["preToolUse", "stop", "userPromptSubmit"] if found else []), hooks
+            return found
         finally:
             server.stdin.close()
             try:
@@ -63,7 +72,8 @@ def test(base):
         cli("plugin", "add", plugin)
         assert NAME in cli("plugin", "list")
         found = listed()
-        assert len(found) == 13 and all(version in Path(s["path"]).parts for s in found)
+        assert sorted(s["name"] for s in found) == sorted(NAME + ":" + s for s in SKILLS)
+        assert all(version in Path(s["path"]).parts for s in found)
         cache = home / "plugins/cache/grow-local" / NAME / version
         assert inventory(cache) == inventory(path / "plugins" / NAME)
         if version == current_version:
@@ -95,6 +105,7 @@ def test(base):
     info["plugins"][0]["source"]["path"] = "./sample"
     marketplace.write_text(json.dumps(info))
     doc["name"] = "sample"
+    doc.pop("hooks", None)
     target = other / "sample/.codex-plugin/plugin.json"
     target.parent.mkdir(parents=True)
     target.write_text(json.dumps(doc))

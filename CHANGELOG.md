@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (2026-12-18)
+
+- Add `review-before-delivery` to preview staged changes, outgoing commits and excluded files with annotated diffs.
+- Add three Codex hooks for one-time confirmation of a staged commit, a single branch push or both. A changed snapshot requires a new review.
+- When trusted, the Bash hook blocks matching direct Git commit and push commands even outside a review. Without trusted hooks, use preview only.
+
 ## 0.1.2 — 2026-12-17
 
 - Follow one example in `build-understanding` and show how each step makes the next one possible. On follow-up questions, pick up at the first missing link.

@@ -4,7 +4,7 @@
 
 **Ship faster with AI and learn from the work you ship.**
 
-Grow as an Engineer is a Codex plugin with 13 skills. Use it to trace a feature through an unfamiliar codebase, work out what a requirement means, or understand why a particular fix works.
+Grow as an Engineer is a Codex plugin with 14 skills. Use it to trace a feature through an unfamiliar codebase, work out what a requirement means, or understand why a particular fix works.
 
 [Quick start](#quick-start) · [Choose a skill](#choose-a-skill) · [Update or uninstall](#update-or-uninstall)
 
@@ -88,9 +88,21 @@ Start anywhere. If you're unsure, tell `$grow-as-an-engineer:ask-wsk` what you h
 | Understand a system, trace a change, or revisit a decision | [build-understanding](plugins/grow-as-an-engineer/skills/build-understanding/SKILL.md) |
 | Resolve open questions, write a spec, and split it into testable tasks | [grilling](plugins/grow-as-an-engineer/skills/grilling/SKILL.md) · [to-spec](plugins/grow-as-an-engineer/skills/to-spec/SKILL.md) · [to-tickets](plugins/grow-as-an-engineer/skills/to-tickets/SKILL.md) |
 | Build, test, and review a change while learning from it, then commit it myself | [implement-with-learning](plugins/grow-as-an-engineer/skills/implement-with-learning/SKILL.md) |
+| Review staged changes, outgoing commits and exclusions before delivery | [review-before-delivery](plugins/grow-as-an-engineer/skills/review-before-delivery/SKILL.md) |
 | Explore a design, drive a change with tests, or check a patch against the spec | [codebase-design](plugins/grow-as-an-engineer/skills/codebase-design/SKILL.md) · [tdd](plugins/grow-as-an-engineer/skills/tdd/SKILL.md) · [code-review](plugins/grow-as-an-engineer/skills/code-review/SKILL.md) |
 | Understand an engineering trade-off or get a clearer answer | [explain-engineering](plugins/grow-as-an-engineer/skills/explain-engineering/SKILL.md) · [answer-clearly](plugins/grow-as-an-engineer/skills/answer-clearly/SKILL.md) |
 | Turn a repeatable method into a skill | [develop-skill](plugins/grow-as-an-engineer/skills/develop-skill/SKILL.md) |
+
+### Review before delivery
+
+```text
+$grow-as-an-engineer:review-before-delivery
+Preview only. What would I commit, and which earlier commits would also go to origin/main?
+```
+
+If you staged only part of a file, only that part goes into the new commit. The preview lists unstaged edits and untracked files separately. Delivery requires Git, `python3` and three trusted [plugin hooks](plugins/grow-as-an-engineer/hooks/hooks.json). Without trust, use preview only.
+
+**Before trusting the hooks**, note that the Bash hook blocks matching direct Git commit and push commands in Codex even outside a review. It covers only matching calls. To proceed, reply with the exact Chinese confirmation phrase shown in the report as your next message in the same conversation. Review again after 30 minutes or a change in repository state.
 
 ## Update or uninstall
 
@@ -98,7 +110,7 @@ For an installation tracking the default branch, run `codex plugin marketplace u
 
 Run `codex plugin remove grow-as-an-engineer@grow-local` to uninstall. If you no longer need the marketplace, run `codex plugin marketplace remove grow-local`.
 
-The skill instructions are in English. You can ask questions in your own language. We tested installation, upgrades, rollback, removal, and discovery of all 13 skills in isolated environments on macOS for v0.1.2. Earlier testing covered Windows for v0.1.1. Automatic refresh in an open desktop conversation, model selection between identically named skills, and a full project walkthrough are still open checks. See [Contributing](CONTRIBUTING.md).
+The skill instructions are in English. You can ask questions in your own language. We tested installation, upgrades, rollback, removal, and discovery of all 14 skills in isolated environments on macOS for v0.2.0. Earlier testing covered Windows for v0.1.1. Automatic refresh in an open desktop conversation, model selection between identically named skills, and a full project walkthrough are still open checks. See [Contributing](CONTRIBUTING.md).
 
 ## Standing on the shoulders of giants
 

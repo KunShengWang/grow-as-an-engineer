@@ -23,7 +23,9 @@ I have a feature request and an unfamiliar codebase. Where should I start?
 
 Try `build-understanding` to follow one action through the code. Use `grilling`, `to-spec`, and `to-tickets` to clarify decisions and define testable work. Use `implement-with-learning` to build, test, and review a task. Return to the engineering notes with `build-understanding` when you want to revisit a decision.
 
-See the [project guide](https://github.com/KunShengWang/grow-as-an-engineer) for all 13 skills.
+Use `review-before-delivery` to preview staged changes and outgoing commits. Delivery requires Python 3, Git, and three trusted hooks. The Bash hook blocks direct Git commit and push commands in matching Codex calls, even outside an active review. Without trusted hooks, use preview only.
+
+See the [project guide](https://github.com/KunShengWang/grow-as-an-engineer) for the skill list.
 
 ## Update or remove
 

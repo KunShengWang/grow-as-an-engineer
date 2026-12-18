@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Before Delivery"
+  short_description: "Explain Git changes and confirm the exact commit or push"
+  default_prompt: "Use $review-before-delivery to explain the changes and wait for my confirmation before any Git commit or push."
