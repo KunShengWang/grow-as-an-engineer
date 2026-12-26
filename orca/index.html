@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Grow as an Engineer</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Grow as an Engineer</h1>
+      <p>Pick a task. Copy the prompt into your agent and add the details.</p>
+    </header>
+    <div role="group" aria-label="Prompt format" id="modes">
+      <button aria-pressed="true" id="plain">Any agent</button>
+      <button aria-pressed="false" id="codex">Codex skill</button>
+    </div>
+    <p id="hint"></p>
+    <article>
+      <h2 id="title"></h2>
+      <textarea readonly id="prompt" aria-label="Prompt to copy" rows="5"></textarea>
+      <button id="copy">Copy prompt</button>
+      <p id="status" role="status"></p>
+    </article>
+    <label for="search">Find a task</label>
+    <input type="search" id="search" placeholder="Search by task or skill" autocomplete="off">
+    <nav id="items" aria-label="Engineering tasks"></nav>
+  </main>
+  <script src="panel.js"></script>
+</body>
+</html>

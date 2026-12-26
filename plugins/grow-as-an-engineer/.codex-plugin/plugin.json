@@ -1,6 +1,6 @@
 {
   "name": "grow-as-an-engineer",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "skills": "./skills/",
   "hooks": "./hooks/hooks.json",
   "description": "Build software with Codex and learn from the decisions, tests, and trade-offs along the way.",

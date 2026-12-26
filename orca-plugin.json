@@ -1,0 +1,17 @@
+{
+  "manifestVersion": 2,
+  "id": "grow-as-an-engineer",
+  "name": "Grow as an Engineer",
+  "version": "0.3.0",
+  "description": "Find an engineering prompt or copy a qualified Codex skill invocation into your agent.",
+  "repository": "https://github.com/KunShengWang/grow-as-an-engineer",
+  "engines": { "orca": ">=1.4.246" },
+  "execution": "sandboxed-ui",
+  "pluginApi": 1,
+  "contributes": {
+    "panels": [
+      { "id": "guide", "title": "Grow as an Engineer", "icon": "book", "entry": "orca/index.html" }
+    ]
+  },
+  "capabilities": []
+}
