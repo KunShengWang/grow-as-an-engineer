@@ -1,5 +1,9 @@
 # Contributing
 
+## Orca panel
+
+Keep the root manifest and Codex plugin versions aligned. Add a task in `orca/panel.js` for every public skill. Provide a standalone prompt that works without hooks. Run `python scripts/package_orca.py` to check the catalog and create the local folder and ZIP under `dist/`. Run `orca plugin validate .` and `orca plugin check .` on the public checkout and the extracted folder. Test search, both modes and clipboard denial in a narrow panel. Publish the ZIP alongside the matching Git tag. Never put private development files in the public checkout.
+
 Start with a real task. Describe what went wrong, what should happen instead, and how to tell whether your change helped. Replay the original case and check nearby behavior.
 
 ## Local installation

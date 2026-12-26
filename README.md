@@ -4,7 +4,7 @@
 
 **Ship faster with AI and learn from the work you ship.**
 
-Grow as an Engineer is a Codex plugin with 14 skills. Use it to trace a feature through an unfamiliar codebase, work out what a requirement means, or understand why a particular fix works.
+Grow as an Engineer gives you 14 engineering skills in Codex and a searchable prompt panel in [Orca](#install-in-orca). Use it to trace a feature through an unfamiliar codebase, work out what a requirement means, or understand why a particular fix works.
 
 [Quick start](#quick-start) · [Choose a skill](#choose-a-skill) · [Update or uninstall](#update-or-uninstall)
 
@@ -31,6 +31,14 @@ Someone clicks **Save** twice. The second click reports a failure. When they reo
 That's a question you can take to your next project.
 
 ## Quick start
+
+### Install in Orca
+
+1. In **Plugins → Install plugin → Git URL**, paste `https://github.com/KunShengWang/grow-as-an-engineer`. Orca picks the latest version tag. To pin this release, append `#v0.3.0`.
+2. Review and enable **Grow as an Engineer**. For offline installation, extract the [Orca ZIP](https://github.com/KunShengWang/grow-as-an-engineer/releases/download/v0.3.0/grow-as-an-engineer-orca-v0.3.0.zip) and select the folder containing `orca-plugin.json` under **Local folder**.
+3. Open the **Grow as an Engineer** sidebar panel. Search for a task, select it, then copy the text into your agent and add your question. If clipboard access is blocked, use Ctrl+C or Cmd+C on the selected text.
+
+**Any agent** provides standalone prompts. **Codex skill** includes the qualified invocation and requires the [Codex installation](#install-in-codex) on the machine running Codex. Orca 1.4.322 [reserves the skills field](https://github.com/stablyai/orca/blob/v1.4.322/docs/reference/plugin-manifest.md). The panel does not register native skills, run Git hooks, or send commands. It requests no host capabilities. Use Orca's plugin manager to update or remove the panel separately from Codex.
 
 ### Install in Codex
 

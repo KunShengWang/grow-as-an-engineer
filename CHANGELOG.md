@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Install from an Orca Git URL or local folder using the root manifest.
+- Search 14 task prompts and copy standalone prompts or qualified Codex invocations. No host capabilities are requested.
+- Keep the Codex skills and delivery hooks separate from the Orca panel.
+
 ## 0.2.0 (2026-12-18)
 
 - Add `review-before-delivery` to preview staged changes, outgoing commits and excluded files with annotated diffs.

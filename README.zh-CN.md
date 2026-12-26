@@ -4,7 +4,7 @@
 
 **让 AI 帮你更快地交付，也让你从每次开发中学到工程经验。**
 
-Grow as an Engineer 是一个包含 14 个 Skill 的 Codex 插件。接手陌生项目时，它帮你看懂一次操作在代码里是怎么完成的。实现需求时，它会在关键处解释为什么这样设计、遇到了什么问题、哪些测试证明了修复有效。
+Grow as an Engineer 提供 [Orca 提示词侧栏](#安装到-orca)，同时也是一个包含 14 个 Skill 的 Codex 插件。接手陌生项目时，它帮你看懂一次操作在代码里是怎么完成的。实现需求时，它会在关键处解释为什么这样设计、遇到了什么问题、哪些测试证明了修复有效。
 
 [快速开始](#快速开始) · [选择合适的 Skill](#选择合适的-skill) · [更新与卸载](#更新与卸载)
 
@@ -31,6 +31,14 @@ Grow as an Engineer 是一个包含 14 个 Skill 的 Codex 插件。接手陌生
 这就是我们希望从一次修复中留下的经验。
 
 ## 快速开始
+
+### 安装到 Orca
+
+1. 打开「插件 → 安装插件 → Git URL」，粘贴 `https://github.com/KunShengWang/grow-as-an-engineer`。Orca 默认选择最新版本标签。需要固定本版时在地址末尾加 `#v0.3.0`。
+2. 核对并启用 **Grow as an Engineer**。也可以解压 [Orca 安装包](https://github.com/KunShengWang/grow-as-an-engineer/releases/download/v0.3.0/grow-as-an-engineer-orca-v0.3.0.zip)，在「本地文件夹」选择直接包含 `orca-plugin.json` 的目录。
+3. 在侧栏打开 **Grow as an Engineer**，搜索并选中任务，点击 **Copy prompt**，粘贴到助手对话并补充你的需求。剪贴板受限时，面板会选中文本，按 Ctrl+C 或 Cmd+C 复制即可。
+
+**Any agent** 提供通用提示词。**Codex skill** 会附上完整调用名，需要在运行 Codex 的环境里另行[安装 Codex 插件](#安装到-codex)。Orca 1.4.322 [尚未开放原生技能注册](https://github.com/stablyai/orca/blob/v1.4.322/docs/reference/plugin-manifest.md)，因此面板不会向 Skills 列表添加技能，也不运行 Git 钩子或自动发送命令。它不申请宿主权限。在 Orca 插件管理中单独更新或移除面板。
 
 ### 安装到 Codex
 
