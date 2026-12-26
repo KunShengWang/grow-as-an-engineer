@@ -1,7 +1,5 @@
 """Replay hook events against private temporary repositories. No network."""
 import json
-import os
-import shutil
 from pathlib import Path
 import shlex
 import subprocess
@@ -111,14 +109,24 @@ class Delivery(unittest.TestCase):
 
     def test_index_changes_during_remote_lookup(self):
         self.confirm()
-        # Interpose on ls-remote inside the temporary repo, without adding a worktree file.
-        shim = self.repo / ".git" / "git"
-        real = shutil.which("git")
-        shim.write_text(f'#!/bin/sh\nif [ "$3" = ls-remote ]; then {shlex.quote(real)} add notes.txt; fi\n'
-                        f'exec {shlex.quote(real)} "$@"\n')
-        shim.chmod(0o755)
-        self.env["PATH"] = str(shim.parent) + os.pathsep + self.env["PATH"]
-        self.helper("apply", self.key, fail=True)
+        # Inject the race in the helper process. A POSIX PATH shim cannot
+        # intercept git.exe on Windows. All Git operations still run for real.
+        probe = """
+import sys
+sys.path.insert(0, sys.argv[1])
+import delivery
+git = delivery.git
+def concurrent_git(*args, **kwargs):
+    if args[0] == "ls-remote":
+        git("add", "notes.txt")
+    return git(*args, **kwargs)
+delivery.git = concurrent_git
+delivery.execute(sys.argv[2])
+"""
+        result = subprocess.run([sys.executable, "-c", probe, str(HELPER.parent), self.key],
+                                cwd=self.repo, env=self.env, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("State changed", result.stderr)
         self.assertIn("notes.txt", self.git("diff", "--cached", "--name-only"))
         self.assertEqual(self.git("rev-parse", "HEAD"), self.head)
 

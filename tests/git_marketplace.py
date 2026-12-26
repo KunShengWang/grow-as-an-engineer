@@ -25,7 +25,7 @@ def test(base, native):
     env = dict(os.environ, CODEX_HOME=str(home), GIT_CONFIG_COUNT="1",
                GIT_CONFIG_KEY_0="url." + repo.as_uri() + ".insteadOf",
                GIT_CONFIG_VALUE_0="https://github.com/" + SOURCE + ".git",
-               GIT_TERMINAL_PROMPT="0", GIT_CONFIG_NOSYSTEM="1",
+               GIT_ALLOW_PROTOCOL="file", GIT_TERMINAL_PROMPT="0", GIT_CONFIG_NOSYSTEM="1",
                GIT_CONFIG_GLOBAL=os.devnull)
 
     def run(*cmd):

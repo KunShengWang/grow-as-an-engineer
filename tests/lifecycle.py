@@ -126,7 +126,17 @@ def test(base):
 
 
 if __name__ == "__main__":
-    with tempfile.TemporaryDirectory() as tmp:
-        test(Path(tmp))
-        import time
-        time.sleep(2)
+    import time
+    tmp = tempfile.TemporaryDirectory()
+    try:
+        test(Path(tmp.name))
+    finally:
+        # On Windows a child process can briefly retain the working directory.
+        for attempt in range(81):
+            try:
+                tmp.cleanup()
+                break
+            except PermissionError:
+                if attempt == 80:
+                    raise
+                time.sleep(0.25)
